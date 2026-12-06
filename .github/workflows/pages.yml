@@ -26,11 +26,13 @@ jobs:
         run: |
           mkdir -p _site/assets _bundle/video-to-summary
           cp -R site/* _site/
+          rm -f _site/assets/video-to-summary-skill.zip
           cp SKILL.md README.md LICENSE _bundle/video-to-summary/
           cp -R scripts references _bundle/video-to-summary/
           (cd _bundle && zip -rq ../_site/assets/video-to-summary-skill.zip video-to-summary)
           cp SKILL.md _site/SKILL.md
           touch _site/.nojekyll
+          chmod -R u+rwX,go+rX _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
