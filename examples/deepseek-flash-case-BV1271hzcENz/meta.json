@@ -1,0 +1,14 @@
+{
+  "title": "【仿何同学】有多强？AI在日常使用中的真实体验",
+  "author": "凉寄秋",
+  "bvid": "BV1271hzcENz",
+  "page": 1,
+  "duration": 360.98,
+  "source_url": "https://www.bilibili.com/video/BV1271hzcENz/",
+  "audio_file": "audio.m4a",
+  "method": "asr:mlx",
+  "transcribe_seconds": 14.46,
+  "segment_count": 233,
+  "duration_hms": "00:06:00",
+  "transcript_tsv": "transcript.tsv"
+}

@@ -80,12 +80,18 @@ python3 "<SKILL_DIR>/scripts/prepare_transcript.py" "<视频链接、手机分�
 - **直播回放 / 歌回杂谈 / 娱乐切片** → 使用 **模式 B（高光号外小报版）**。
 - 对照 `transcript.tsv` 完成双引号原话与 `[HH:MM:SS]` 秒数逐条核验，将成稿保存至 `<WORK_DIR>/summary.md`。
 
-### 第 4 步（按需或用户要求出图时）：渲染 2 倍超清报刊风长图
+### 第 4 步（按需或用户要求出图时）：渲染 2 倍超清报刊风长图（自动适配有无生图工具）
 
-参照 [prompts-and-card.md](./references/prompts-and-card.md) 中的 `1080px` 报刊 HTML 骨架生成 `<WORK_DIR>/card.html`，调用 [render_card.py](./scripts/render_card.py)：
+参照 [prompts-and-card.md](./references/prompts-and-card.md) 中的 `1080px` 报刊 HTML 骨架生成 `<WORK_DIR>/card.html`：
+
+- **自动判断头图模式（生图能力自适应）**：
+  - **若你当前环境内置了可用的 AI 生图工具**（如 Gemini / Nano Banana 生图、Codex 内置 `image_gen` / GPT Image、豆包生图等）：请先调用内置生图工具生成一张贴合本期视频核心梗的**暖白纸底（`#fffdf7`）或透明底、深棕单线简笔手绘风报头插画**（保存为 `<WORK_DIR>/hero.png`），**画面中严禁出现任何文字、字母或数字**，将其嵌入报头下方的 `.hero-box` 中。
+  - **若你当前环境没有内置 AI 生图工具**（如纯文本 DeepSeek、默认未挂生图的 Cursor / Claude Code / WorkBuddy / Trae）：不要报错，也**严禁用简陋的几何 SVG 硬凑插画**，直接省略 `.hero-box` 走纯净字体报刊卡片版（可在卡片内用 CSS 数据指标小格丰富视觉）。
+
+随后调用 [render_card.py](./scripts/render_card.py)：
 
 ```bash
-python3 "<SKILL_DIR>/scripts/render_card.py" "<WORK_DIR>/card.html" "<WORK_DIR>/summary-card.png" --height 10000
+python3 "<SKILL_DIR>/scripts/render_card.py" "<WORK_DIR>/card.html" "<WORK_DIR>/summary-card.png" --height 12000
 ```
 
-打开 `summary-card.png` 视觉自检无折行、无截断后，把文字总结与长图路径一并交付给用户。
+打开 `summary-card.png` 视觉自检（确认报头无折行、插画底色与报纸无缝融合无黑边、底部未截断）后，把文字总结与长图路径一并交付给用户。

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f9efd2; --paper:#fffdf7; --ink:#523e2e; --sub:#856f5c;
+  --line:#dccaa8; --line-dark:#6b523e;
+  --orange:#d97236; --purple:#7a599c; --blue:#4d7a94; --sage:#4f856f;
+  --hl-yellow:#fce297; --hl-peach:#f9d8c4; --hl-blue:#d7e8f0; --hl-lilac:#eadcf7;
+  --hand:'ZCOOL KuaiLe','Yuanti SC','YouYuan','PingFang SC','Microsoft YaHei',sans-serif;
+  --font:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{width:1080px;font-family:var(--font);color:var(--ink)}
+.page{padding:52px 54px 72px}
+.masthead{text-align:center}
+.edition-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;white-space:nowrap;
+  border-top:3.5px solid var(--ink);border-bottom:1.5px solid var(--ink);
+  padding:10px 6px;font-family:var(--hand);font-size:21px;letter-spacing:1px;color:var(--sub);
+}
+.edition-bar .mid{color:var(--ink);font-size:23px;letter-spacing:2px}
+.edition-bar .mid span{color:var(--orange)}
+h1{
+  font-family:var(--hand);font-weight:normal;font-size:64px;line-height:1.16;
+  margin:22px 0 12px;letter-spacing:2px;color:var(--ink);
+}
+h1 .accent{color:var(--orange)}
+.sub-rule{
+  font-size:25px;color:var(--sub);padding-bottom:18px;border-bottom:2px dashed var(--line);
+}
+.lead{
+  display:flex;align-items:flex-start;gap:16px;background:var(--paper);
+  border:2px dashed var(--line-dark);border-radius:20px;
+  padding:20px 26px;margin:22px 0 26px;font-size:26px;line-height:1.6;
+}
+.lead-tag{
+  flex:none;font-family:var(--hand);font-size:23px;color:#fff;
+  background:var(--orange);border-radius:10px;padding:4px 14px;margin-top:2px;
+}
+.headline-card{
+  background:var(--paper);border:2.2px solid var(--ink);border-radius:24px;
+  padding:28px 34px 30px;margin-bottom:24px;box-shadow:0 8px 0 #e5d5b3;
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px}
+.col-card{
+  background:var(--paper);border:2px solid var(--line-dark);border-radius:22px;
+  padding:24px 26px 26px;box-shadow:0 7px 0 #e5d5b3;display:flex;flex-direction:column;
+}
+.card-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.kicker{
+  font-family:var(--hand);font-size:21px;letter-spacing:1px;color:#fff;
+  border-radius:999px;padding:4px 15px;flex:none;
+}
+.k-orange{background:var(--orange)} .k-blue{background:var(--blue)}
+.k-purple{background:var(--purple)} .k-sage{background:var(--sage)}
+.ts{
+  margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:20px;font-weight:700;color:var(--sub);background:#f3ead3;
+  border-radius:8px;padding:3px 10px;
+}
+.card-title{font-family:var(--hand);font-size:36px;line-height:1.2;color:var(--ink);margin:4px 0 12px}
+.headline-card .card-title{font-size:42px}
+p.body{margin:0;font-size:25.5px;line-height:1.72;color:var(--ink)}
+p.body + p.body{margin-top:12px}
+.headline-card p.body{font-size:28px;line-height:1.75}
+q{
+  quotes:"“" "”";font-weight:600;
+  background:linear-gradient(transparent 58%, var(--hl-yellow) 58%, var(--hl-yellow) 93%, transparent 93%);
+  padding:0 2px;
+}
+q.q2{background:linear-gradient(transparent 58%, var(--hl-peach) 58%, var(--hl-peach) 93%, transparent 93%)}
+q.q3{background:linear-gradient(transparent 58%, var(--hl-blue) 58%, var(--hl-blue) 93%, transparent 93%)}
+.metrics{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px;
+}
+.metric{
+  background:#f6eed8;border:1.6px dashed var(--line-dark);border-radius:14px;
+  padding:14px 16px;text-align:center;
+}
+.metric .n{font-family:var(--hand);font-size:34px;color:var(--orange);line-height:1.1}
+.metric .l{font-size:19.5px;color:var(--sub);margin-top:6px;line-height:1.35}
+.flashes{
+  background:var(--paper);border:2px solid var(--line-dark);border-radius:22px;
+  padding:22px 28px;margin-bottom:32px;box-shadow:0 7px 0 #e5d5b3;
+}
+.flashes h2{font-family:var(--hand);font-size:32px;margin:0 0 14px;color:var(--orange)}
+.flash-list{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;font-size:23.5px;line-height:1.6}
+.flash-list div::before{content:"◆ ";color:var(--purple)}
+.colophon{border-top:2px solid var(--ink);padding-top:20px;text-align:center;font-size:22px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="edition-bar">
+      <span>视频省流号外 · 2026.12.06</span>
+      <span class="mid"><span>★</span> 重点全留 · 原话核对 <span>★</span></span>
+      <span>时长 06:00 · UP主 凉寄秋</span>
+    </div>
+    <h1>AI 到底有什么用？<span class="accent">先去看看 1998 年的人怎么骂互联网</span></h1>
+    <div class="sub-rule">一支「仿何同学」的整活测评，最后给出的却是一个可以五年后回头验货的赌注</div>
+  </header>
+
+  <div class="lead">
+    <span class="lead-tag">核心省流</span>
+    <div>作者拿着「疑似满血版」的 AI 体验一整天，全程没喊颠覆，反而发现：查资料聊天这类需求，搜索引擎和小爱同学早就满足了，用 AI 是<q class="q2">杀鸡用牛刀</q>。于是他掉头去翻 1998–2000 年人们对互联网的预测，发现所有人都低估了它——由此推断，我们对 AI 的想象力同样贫瘠。</div>
+  </div>
+
+  <div class="headline-card">
+    <div class="card-head">
+      <span class="kicker k-orange">头版头条</span>
+      <span class="ts">00:03:35</span>
+    </div>
+    <div class="card-title">全片最强论证：换一个搜索词，答案自己就出来了</div>
+    <p class="body">他每天搜「AI 有什么用」，得到的永远是全民自动驾驶、人形机器人进家、取代所有工作，<q>但这些听起来总是太遥远，实现起来太复杂</q>。于是他换了个搜法——不搜 AI，搜「互联网有什么用」，把时间限定在 1998 到 2000 年。当年大多数人的结论是「没什么用」：拨号上网按小时收费那么贵。而当年那些「有想象力」的预测，也全都低估了。</p>
+    <p class="body">门户网站之外，没人预测到<q class="q3">每个普通人都能成为内容的生产者</q>；网上下单加邮局汇款之外，没人想到靠第三方担保加快递网络这么简单粗暴的方式，真的改变了整个零售业；替代写信发传真之外，没人想到一个所有人 24 小时都在线的社交时代。他由此收束：<q>人对未来的预测，都跳脱不出当下技术和思维的限制。</q></p>
+  </div>
+
+  <div class="grid">
+    <div class="col-card">
+      <div class="card-head">
+        <span class="kicker k-blue">翻车现场</span>
+        <span class="ts">00:00:52</span>
+      </div>
+      <div class="card-title">花 600 token 问十几个问题，只有小爱同学水平</div>
+      <p class="body">第一轮实测他毫不留情：<q class="q3">当我花了600的token，在公司的各个地方问了十多个问题后，发现的确只有小爱同学的水平。</q>让它答问题写代码，<q class="q3">发现答的驴唇不对马眼</q>。</p>
+      <p class="body">反转来自一场交流会：对方告诉他，用不上的原因是公司还在灰度测试，他实际体验到的还是上一代的小模型。<strong>整轮吐槽，都是在给错的版本打分。</strong></p>
+    </div>
+
+    <div class="col-card">
+      <div class="card-head">
+        <span class="kicker k-sage">真香实测</span>
+        <span class="ts">00:01:28</span>
+      </div>
+      <div class="card-title">这回「这玩意是真的强」，强得还有数字</div>
+      <p class="body">灰度测试结束后重跑一遍，画风突变：写代码一次通过率约七成，回答速度约八十多字、几乎是自己查资料的十倍，大项目稳定每分钟几百行。快到他<q>根本来不及点开那个思考过程的页面，就已经写完了</q>。</p>
+      <p class="body">代价也写清楚了：小模型问十几个问题才 600 token，满血版跑一次任务就得 1200。</p>
+      <div class="metrics">
+        <div class="metric"><div class="n">70%</div><div class="l">代码一次通过率</div></div>
+        <div class="metric"><div class="n">&lt;1s</div><div class="l">首字延迟</div></div>
+        <div class="metric"><div class="n">1200</div><div class="l">单次任务 token</div></div>
+      </div>
+    </div>
+
+    <div class="col-card">
+      <div class="card-head">
+        <span class="kicker k-purple">认知分岔口</span>
+        <span class="ts">00:02:36</span>
+      </div>
+      <div class="card-title">「知识外包肯定是趋势」，他没给答案</div>
+      <p class="body">他对速度的比喻是全场金句：<q class="q2">这玩意最快的时候，一分钟能读完一本书，已经快赶上我翻目录的速度了。</q></p>
+      <p class="body">然后抛出真正的问题：<q>把知识记在自己脑子里，还是存在AI那里，需要的时候问一下再用，几乎没有区别。</q>这不是技术判断，是认知方式的分岔口——他承认自己也不懂 agent 架构，但仍判断那才是下一站。</p>
+    </div>
+
+    <div class="col-card">
+      <div class="card-head">
+        <span class="kicker k-orange">五年赌注</span>
+        <span class="ts">00:05:07</span>
+      </div>
+      <div class="card-title">他给自己留了个可以验货的钩子</div>
+      <p class="body">结尾没喊口号，而是下了一个可证伪的注：<q class="q2">我现在最大的期望就是，当我五年后再打开这个视频，会发现聊天，其实是AI最无聊的应用。</q></p>
+      <p class="body">至于 AI 这片更肥沃的土壤能开出什么花，他的判断是<q class="q2">还是会超过所有人的预料</q>。用 50 年前的「汽车会在天上跑」作对照，他要说的其实是：真正的改变，永远不是你猜的那一个。</p>
+    </div>
+  </div>
+
+  <div class="flashes">
+    <h2>边角快讯</h2>
+    <div class="flash-list">
+      <div>公司、模型、总部全是谐音造梗，Mamba 与「提瓦特总部」别当真去搜。</div>
+      <div>满血版单次任务 1200 token，是片中最扎实的成本数据。</div>
+      <div>「灰度测试」是全场唯一的技术真相：你体验到的版本，可能不是你以为的版本。</div>
+      <div>50 年如此、20 年如此、5 年说不定也是如此——三连递进是全片结构骨架。</div>
+      <div>全片 6 分钟，没有一句「首先其次最后」的公文腔。</div>
+      <div>片尾顺手祝了高考的朋友考个好成绩。</div>
+    </div>
+  </div>
+
+  <footer class="colophon">基于完整语音转写与原话核对生成 · 点击对应时间戳可回看原片</footer>
+</div>
+</body>
+</html>

@@ -68,6 +68,12 @@ h1 .accent{color:var(--orange)}
 .sub-rule{
   font-size:25px;color:var(--sub);padding-bottom:18px;border-bottom:2px dashed var(--line);
 }
+.hero-box{
+  display:flex;justify-content:center;align-items:center;margin:18px 0 8px;
+}
+.hero-box img{
+  display:block;max-width:760px;width:100%;height:auto;border-radius:16px;
+}
 .lead{
   display:flex;align-items:flex-start;gap:16px;background:var(--paper);
   border:2px dashed var(--line-dark);border-radius:20px;
@@ -127,6 +133,8 @@ q{
     <h1>主标题写这里<span class="accent">点睛关键词</span></h1>
     <div class="sub-rule">副标题一句话概括整支视频核心价值</div>
   </header>
+  <!-- 若当前环境支持 AI 生图工具（如 Nano Banana / GPT Image），在此放入无文字简笔插画 hero.png；无生图工具则直接删掉此块 -->
+  <!-- <div class="hero-box"><img src="hero.png" alt=""></div> -->
   <div class="lead">
     <span class="lead-tag">核心省流</span>
     <div>导语写这里：两三句话讲透整条视频最值得看的主线结论。</div>

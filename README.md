@@ -17,8 +17,14 @@
   2. **自动排好版的 2 倍超清《报刊风总结长图》**：
 
 <p align="center">
-  <img src="examples/public-case-BV1BZCMzmExT/summary-card.png" alt="AI自动生成的报刊风总结长图" width="660">
+  <img src="site/assets/gpt-illustrated-card.png" alt="带AI手绘报头插画的满血报刊长图" width="48%">
+  &nbsp;
+  <img src="site/assets/deepseek-demo-card.png" alt="纯文本DeepSeek独立盲测生成的报刊长图" width="48%">
 </p>
+
+> **🔍 实测能力界限说明（左图 vs 右图）**：
+> - **核心界限只在「报头那张手绘插画」**：如果你的 Agent 工具内置了好用的生图能力——实测 **Gemini（Nano Banana）** 与 **GPT / Codex（内置生图）** 均能直接画出透明底、无乱码文字的温暖报头插画（如左图）；
+> - **纯文本模型保底 90 分**：如果你的工具没有生图能力（如右图用纯文本 `DeepSeek Flash` 独立盲测），Skill 会自动跳过插画框走纯净报刊版，**分类分项卡片、数据指标小格、荧光笔真原话对账与版面清晰度完全不打折**！（15 分钟内视频普通默认模型够用；2～3 小时超长直播回放建议切换长文本强模型防漏梗。）
 
 ---
 

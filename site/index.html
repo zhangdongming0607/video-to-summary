@@ -650,6 +650,43 @@
         手机 B 站复制的 <code>b23.tv</code> 口令、多 P 视频、小宇宙播客链接，或者电脑里的会议录屏（MP4）、手机录音（M4A）都能直接扔！
       </div>
     </div>
+
+    <!-- 新增：不同模型与有无生图工具的真实界限对比 -->
+    <div class="card" style="margin-top:26px">
+      <span class="pill">实测交底 · 不同 AI 模型跑出来的「效果界限」在哪？</span>
+      <h3>核心界限只在「报头那张手绘插画」，文字总结与分栏排版连免费文本模型都能打 90 分</h3>
+      <p style="margin:0 0 18px;font-size:15.5px;color:var(--sub)">
+        不用担心“我没买海外顶级模型是不是做不出卡片”。我们拿同一条 6 分钟 B 站视频（<code>BV1271hzcENz</code>）分别用<b>带生图工具的模型</b>与<b>纯文本国产模型（DeepSeek Flash）</b>做了盲测对比，真实界限一目了然：
+      </p>
+
+      <div class="grid-2">
+        <div style="background:var(--bg);border:1.8px solid var(--line-strong);border-radius:16px;padding:16px">
+          <div style="margin-bottom:10px">
+            <span class="pill purple" style="font-size:13.5px">上限满血版 · 带好用生图工具的 Agent</span>
+            <div style="font-weight:700;font-size:16.5px;margin-top:6px">代表：Gemini (Nano Banana) / GPT (Codex 内置生图) / 豆包生图</div>
+            <div style="font-size:14px;color:var(--sub);margin-top:4px">除了分栏卡片和数据格，还会自动在报头画一张<b>透明底无乱码的当期主题手绘插画</b>（如下图的小猫拿放大镜看老电脑与 AI）：</div>
+          </div>
+          <a href="./assets/gpt-illustrated-card.png" target="_blank">
+            <img src="./assets/gpt-illustrated-card.png" alt="带AI手绘插画头图的满血报刊长图" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block">
+          </a>
+        </div>
+
+        <div style="background:var(--bg);border:1.8px solid var(--line-strong);border-radius:16px;padding:16px">
+          <div style="margin-bottom:10px">
+            <span class="pill sage" style="font-size:13.5px">保底实用版 · 无生图工具的纯文本模型</span>
+            <div style="font-weight:700;font-size:16.5px;margin-top:6px">代表：DeepSeek / 默认 WorkBuddy / Trae / Cursor 纯文本模式</div>
+            <div style="font-size:14px;color:var(--sub);margin-top:4px">没有生图工具时会自动跳过插画框（绝不硬画丑图），但<b>分类卡片、荧光笔真原话、数据小格完全一致</b>（下图为 DeepSeek 独立盲测原图）：</div>
+          </div>
+          <a href="./assets/deepseek-demo-card.png" target="_blank">
+            <img src="./assets/deepseek-demo-card.png" alt="纯文本DeepSeek独立生成的纯净报刊长图" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block">
+          </a>
+        </div>
+      </div>
+
+      <p style="margin:14px 0 0;font-size:14.5px;color:var(--sub)">
+        💡 <b>选模型小建议</b>：15 分钟以内的视频，用豆包、WorkBuddy、DeepSeek 默认模型就完全够用；如果是 <b>2～3 小时的超长直播回放</b>（好几万字），想让它从头到尾不漏梗、文笔更有灵气，建议在你的工具里切到长文本更强的模型（如 Gemini Pro、Claude Sonnet、GPT 或 DeepSeek 深度思考模型）。
+      </p>
+    </div>
   </section>
 
   <!-- 2. 重点二：安装流程 & 扔什么给 Agent 工具 -->
