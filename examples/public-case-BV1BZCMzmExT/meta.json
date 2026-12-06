@@ -1,0 +1,17 @@
+{
+  "title": "看曼联学做人：少索取多肯定，哄对情绪才有惊喜",
+  "author": "郝言郝语聊聊球",
+  "bvid": "BV1BZCMzmExT",
+  "page": 1,
+  "duration": 509.49,
+  "duration_hms": "00:08:29",
+  "source_url": "https://www.bilibili.com/video/BV1BZCMzmExT/",
+  "audio_file": "audio.m4a",
+  "audio_size_mb": 3.98,
+  "download_seconds": 8.4,
+  "method": "asr:mlx",
+  "model": "mlx-community/whisper-large-v3-turbo",
+  "transcribe_seconds": 17.58,
+  "segment_count": 308,
+  "transcript_tsv": "transcript.tsv"
+}

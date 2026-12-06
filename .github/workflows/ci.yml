@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run integrity & privacy unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Verify uvx CLI build & install
+        uses: astral-sh/setup-uv@v4
+      - run: |
+          uvx --from . video-to-summary install --dest /tmp/ci-skill-check
+          test -f /tmp/ci-skill-check/SKILL.md
+          test -f /tmp/ci-skill-check/scripts/prepare_transcript.py
+          test -f /tmp/ci-skill-check/scripts/render_card.py
