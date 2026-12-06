@@ -3,34 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>video-to-summary · 视频转文字与防幻觉总结全流程（含 AI Skill 与零基础教程）</title>
-  <meta name="description" content="把 B 站视频、直播回放、小宇宙播客或本地音视频一键转成带精确时间戳的文字稿与去班味深度总结，附 Claude Code / Cursor / Codex 开箱即用 Skill 与公开实测案例。">
+  <title>视频转文字总结 Skill · 扔条链接给 AI，直接出深度总结与报刊长图</title>
+  <meta name="description" content="零代码把 B 站视频、直播回放、播客或本地录屏变成带精确时间点、真原话金句的深度总结与报刊风高清长图。支持腾讯 WorkBuddy、豆包、字节 Trae、Cursor、Claude 等 AI 工具，全程无需额外付费工具。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #faf3e0;
-      --bg-alt: #f4ead0;
+      --bg-alt: #f3e8cc;
       --paper: #fffdf8;
-      --ink: #3d2c1e;
+      --ink: #3b2a1d;
       --sub: #786250;
       --line: #decba8;
       --line-strong: #5c4432;
-      --orange: #d46528;
-      --orange-soft: #fff1e6;
-      --sage: #3d7a62;
-      --sage-soft: #eaf5f0;
+      --orange: #d96426;
+      --orange-soft: #fff2ea;
+      --sage: #387a60;
+      --sage-soft: #ebf7f2;
       --crimson: #b83b3b;
       --crimson-soft: #fdf0f0;
       --purple: #6c4f8f;
-      --purple-soft: #f3edf9;
-      --blue: #3f6d89;
+      --blue: #396987;
       --hl: #fce297;
       --display: 'ZCOOL KuaiLe', 'Yuanti SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
       --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --shadow: 0 6px 0 #e4d4b4;
+      --shadow: 0 7px 0 #e4d4b4;
     }
 
     * { box-sizing: border-box; }
@@ -40,7 +39,7 @@
       background: var(--bg);
       color: var(--ink);
       font-family: var(--sans);
-      line-height: 1.68;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -48,17 +47,17 @@
     a:hover { text-decoration: underline; }
 
     .container {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 22px;
     }
 
-    /* Top Nav */
+    /* Top Navigation */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 243, 224, 0.94);
+      background: rgba(250, 243, 224, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 2px solid var(--ink);
     }
@@ -66,7 +65,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       padding: 12px 0;
       flex-wrap: wrap;
     }
@@ -77,14 +76,15 @@
       font-family: var(--display);
       font-size: 22px;
       color: var(--ink);
-      text-decoration: none;
+      text-decoration: none !important;
     }
-    .brand-badge {
-      background: var(--orange);
+    .brand-tag {
+      background: var(--sage);
       color: #fff;
-      font-size: 13px;
-      font-family: var(--mono);
-      padding: 2px 8px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
       border-radius: 999px;
     }
     .nav-links {
@@ -95,101 +95,349 @@
       font-size: 15px;
       font-weight: 600;
     }
-    .nav-links a { color: var(--ink); }
-    .nav-links a:hover { color: var(--orange); text-decoration: none; }
-    .btn-sm {
-      background: var(--ink);
-      color: #fff !important;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 14px;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-    .btn-sm:hover { background: var(--orange); transform: translateY(-1px); }
+    .nav-links a { color: var(--ink); text-decoration: none; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-muted { color: var(--sub) !important; font-weight: 500; }
 
-    /* Hero Masthead */
-    .hero {
-      padding: 44px 0 36px;
-    }
-    .masthead-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      border-top: 3px solid var(--ink);
-      border-bottom: 1.5px solid var(--ink);
-      padding: 8px 4px;
-      font-size: 14px;
-      color: var(--sub);
-      letter-spacing: 1px;
-      flex-wrap: wrap;
-    }
-    .masthead-bar strong { color: var(--orange); letter-spacing: 2px; }
-    .hero-title {
-      font-family: var(--display);
-      font-weight: normal;
-      font-size: clamp(36px, 5.4vw, 64px);
-      line-height: 1.16;
-      text-align: center;
-      margin: 26px 0 14px;
-      letter-spacing: 1.5px;
-    }
-    .hero-title .hl-o { color: var(--orange); }
-    .hero-title .hl-p { color: var(--purple); }
-    .hero-sub {
-      text-align: center;
-      max-width: 780px;
-      margin: 0 auto 30px;
-      font-size: 18px;
-      color: var(--sub);
-    }
-    .mark {
-      background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 94%, transparent 94%);
-      font-weight: 600;
-      color: var(--ink);
-      padding: 0 3px;
-    }
-
-    /* Quick Launcher Box */
-    .launcher {
-      background: var(--paper);
-      border: 2.2px solid var(--ink);
-      border-radius: 22px;
-      padding: 26px 28px;
-      box-shadow: var(--shadow);
-      max-width: 940px;
-      margin: 0 auto;
-    }
-    .launcher-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
+    /* Buttons & Pills */
     .pill {
       display: inline-block;
       font-family: var(--display);
-      font-size: 16px;
+      font-size: 15.5px;
       padding: 4px 14px;
       border-radius: 999px;
       color: #fff;
       background: var(--orange);
+      letter-spacing: 0.5px;
     }
     .pill.sage { background: var(--sage); }
     .pill.purple { background: var(--purple); }
     .pill.blue { background: var(--blue); }
     .pill.crimson { background: var(--crimson); }
 
-    .launcher-row {
-      display: flex;
-      gap: 12px;
+    .btn-big {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 2.2px solid var(--ink);
+      background: var(--orange);
+      color: #fff !important;
+      font-weight: 700;
+      font-size: 16.5px;
+      padding: 14px 26px;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 var(--ink);
+      text-decoration: none !important;
+      transition: transform 0.1s ease;
+    }
+    .btn-big:hover { transform: translateY(-2px); }
+    .btn-big:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+    .btn-big.light {
+      background: var(--paper);
+      color: var(--ink) !important;
+    }
+
+    .btn-sm-action {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.8px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink) !important;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      text-decoration: none !important;
+    }
+    .btn-sm-action:hover { border-color: var(--orange); color: var(--orange) !important; }
+
+    /* Hero */
+    .hero {
+      padding: 42px 0 28px;
+      text-align: center;
+    }
+    .compat-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      justify-content: center;
+      background: var(--paper);
+      border: 1.8px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 14px;
+      color: var(--sub);
+      margin-bottom: 18px;
+    }
+    .compat-row b { color: var(--ink); }
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: normal;
+      font-size: clamp(34px, 5.2vw, 60px);
+      line-height: 1.18;
+      margin: 0 auto 16px;
+      max-width: 920px;
+    }
+    .hero h1 .o { color: var(--orange); }
+    .hero h1 .p { color: var(--purple); }
+    .hero-desc {
+      max-width: 760px;
+      margin: 0 auto 26px;
+      font-size: 18px;
+      color: var(--sub);
+    }
+    .mark {
+      background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 94%, transparent 94%);
+      font-weight: 700;
+      color: var(--ink);
+      padding: 0 3px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .hero-note {
+      font-size: 13.5px;
+      color: var(--sub);
+    }
+
+    /* Sections */
+    section { padding: 40px 0; }
+    .sec-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .sec-head h2 {
+      font-family: var(--display);
+      font-weight: normal;
+      font-size: clamp(28px, 3.8vw, 42px);
+      margin: 10px 0 8px;
+    }
+    .sec-head p {
+      color: var(--sub);
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 16px;
+    }
+
+    /* Showcase Section (Section 1) */
+    .bad-vs-good {
+      background: var(--crimson-soft);
+      border: 2px dashed var(--crimson);
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+    }
+    .bad-vs-good .bad-quote {
+      color: #6e4545;
+      font-size: 15px;
+      margin: 6px 0 0;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .showcase-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--paper);
+      border: 2.2px solid var(--ink);
+      border-radius: 22px;
+      padding: 26px 26px 28px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      font-family: var(--display);
+      font-weight: normal;
+      font-size: 27px;
+      margin: 10px 0 12px;
+      line-height: 1.25;
+    }
+
+    .input-demo-chip {
+      background: var(--bg-alt);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 14px;
+      margin-bottom: 18px;
+      border-left: 4px solid var(--orange);
+      word-break: break-all;
+    }
+
+    .result-excerpt {
+      background: #fffaf0;
+      border: 1.8px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .result-excerpt .item {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .result-excerpt .item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .ts-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--orange-soft);
+      color: var(--orange);
+      border: 1px solid #f0c2a8;
+      padding: 1px 8px;
+      border-radius: 6px;
+      margin-left: 4px;
+    }
+
+    .poster-showcase {
+      background: var(--paper);
+      border: 2.2px solid var(--ink);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .poster-showcase img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      border: 1px solid var(--line);
+    }
+
+    .feature-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
+    @media (max-width: 760px) {
+      .feature-strip { grid-template-columns: 1fr; }
+    }
+    .feat-mini {
+      background: var(--paper);
+      border: 1.8px solid var(--line-strong);
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 14.5px;
+    }
+    .feat-mini b {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    /* Section 2: Install & What to throw into Agent */
+    .step-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .step-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #fff;
+      font-family: var(--display);
+      font-size: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .tool-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .tool-tab {
+      cursor: pointer;
+      border: 2px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      transition: all 0.12s ease;
+    }
+    .tool-tab:hover { border-color: var(--orange); }
+    .tool-tab.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .tool-panel { display: none; }
+    .tool-panel.active { display: block; }
+
+    .guide-steps {
+      margin: 0;
+      padding-left: 22px;
+      font-size: 16px;
+      line-height: 1.85;
+    }
+    .guide-steps li { margin-bottom: 8px; }
+
+    /* What to throw box */
+    .throw-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+    @media (max-width: 820px) {
+      .throw-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+      .throw-grid { grid-template-columns: 1fr; }
+    }
+    .throw-chip {
+      background: var(--bg);
+      border: 1.6px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+    .throw-chip b { display: block; font-size: 15px; margin-bottom: 3px; }
+
+    .copy-builder {
+      background: var(--orange-soft);
+      border: 2px solid var(--orange);
+      border-radius: 18px;
+      padding: 20px 22px;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
     .url-input {
-      flex: 1 1 320px;
+      flex: 1 1 300px;
       padding: 13px 16px;
       font-size: 15px;
       border: 2px solid var(--line-strong);
@@ -199,204 +447,50 @@
       outline: none;
     }
     .url-input:focus { border-color: var(--orange); }
-    .btn-primary {
-      cursor: pointer;
-      border: 2px solid var(--ink);
-      background: var(--orange);
-      color: #fff;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      box-shadow: 0 3px 0 var(--ink);
-      transition: transform 0.1s ease;
-    }
-    .btn-primary:hover { transform: translateY(-1px); }
-    .btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
-
-    .btn-secondary {
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1.8px solid var(--line-strong);
-      background: var(--bg);
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 14px;
-      padding: 8px 15px;
-      border-radius: 10px;
-      text-decoration: none !important;
-    }
-    .btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
-
-    .code-preview {
+    .code-box {
       background: #2b2118;
       color: #f8efe0;
       font-family: var(--mono);
-      font-size: 13.5px;
+      font-size: 14px;
       line-height: 1.65;
       padding: 14px 18px;
       border-radius: 12px;
-      overflow-x: auto;
       white-space: pre-wrap;
       word-break: break-all;
-      margin: 0 0 14px;
-    }
-    .install-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-top: 12px;
-      border-top: 1.5px dashed var(--line);
-      font-size: 14px;
-      color: var(--sub);
-    }
-    .install-strip code {
-      background: var(--bg-alt);
-      color: var(--ink);
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-family: var(--mono);
-      font-size: 13px;
+      margin: 10px 0 0;
     }
 
-    /* Section Headers */
-    section { padding: 44px 0; }
-    .sec-head {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-    .sec-head h2 {
-      font-family: var(--display);
-      font-weight: normal;
-      font-size: clamp(28px, 3.8vw, 42px);
-      margin: 8px 0 10px;
-    }
-    .sec-head p {
-      color: var(--sub);
-      max-width: 700px;
-      margin: 0 auto;
-      font-size: 16px;
-    }
-
-    /* Pipeline 5 Steps */
-    .pipeline {
+    /* Section 3: Cost & Extra Steps */
+    .cost-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
     }
-    @media (max-width: 960px) {
-      .pipeline { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 880px) {
+      .cost-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 580px) {
-      .pipeline { grid-template-columns: 1fr; }
-    }
-    .pipe-step {
-      background: var(--paper);
-      border: 2px solid var(--line-strong);
-      border-radius: 18px;
-      padding: 18px 16px;
-      box-shadow: 0 5px 0 #e4d4b4;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-    }
-    .pipe-num {
+    .price-tag {
+      display: inline-block;
       font-family: var(--display);
-      font-size: 15px;
-      color: #fff;
-      background: var(--purple);
-      align-self: flex-start;
-      padding: 2px 11px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .pipe-step h3 {
-      font-family: var(--display);
-      font-weight: normal;
-      font-size: 22px;
-      margin: 0 0 8px;
-    }
-    .pipe-step p {
-      margin: 0 0 12px;
-      font-size: 14px;
-      color: var(--sub);
-      flex: 1;
-    }
-    .pipe-out {
-      font-family: var(--mono);
-      font-size: 12px;
-      background: var(--bg-alt);
-      padding: 6px 9px;
-      border-radius: 8px;
-      color: var(--ink);
+      font-size: 28px;
+      color: var(--sage);
+      background: var(--sage-soft);
+      border: 1.8px solid var(--sage);
+      padding: 2px 14px;
+      border-radius: 12px;
+      margin-bottom: 8px;
     }
 
-    /* Two-column Grids */
+    /* Section 4: Pure Web Fallback */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
+      gap: 22px;
     }
     @media (max-width: 820px) {
       .grid-2 { grid-template-columns: 1fr; }
     }
-    .card {
-      background: var(--paper);
-      border: 2px solid var(--line-strong);
-      border-radius: 20px;
-      padding: 26px 26px 28px;
-      box-shadow: var(--shadow);
-    }
-    .card h3 {
-      font-family: var(--display);
-      font-weight: normal;
-      font-size: 28px;
-      margin: 10px 0 12px;
-    }
-    .check-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    .check-list li {
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--line);
-      font-size: 15px;
-    }
-    .check-list li:last-child { border-bottom: none; }
-
-    /* DO vs DO NOT */
-    .card.do-card { border-color: var(--sage); background: #fcfffd; }
-    .card.dont-card { border-color: var(--crimson); background: #fffcfc; }
-    .do-item, .dont-item {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      margin-bottom: 12px;
-      font-size: 15px;
-    }
-    .badge-icon {
-      flex: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 13px;
-      margin-top: 2px;
-      color: #fff;
-    }
-    .do-card .badge-icon { background: var(--sage); }
-    .dont-card .badge-icon { background: var(--crimson); }
-
-    /* Prompt Copy Cards */
-    .prompt-area {
+    .prompt-box {
       background: var(--bg);
       border: 1.8px dashed var(--orange);
       border-radius: 14px;
@@ -404,83 +498,32 @@
       font-size: 13.8px;
       line-height: 1.65;
       white-space: pre-wrap;
-      margin: 14px 0;
-      max-height: 290px;
+      margin-top: 12px;
+      max-height: 240px;
       overflow-y: auto;
     }
 
-    /* Public Case Showcase */
-    .case-layout {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 26px;
-      align-items: start;
-    }
-    @media (max-width: 920px) {
-      .case-layout { grid-template-columns: 1fr; }
-    }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .tab-btn {
-      cursor: pointer;
-      border: 1.8px solid var(--line-strong);
-      background: var(--bg);
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 14px;
-      padding: 8px 14px;
-      border-radius: 999px;
-    }
-    .tab-btn.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    .audit-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-    }
-    .audit-table th, .audit-table td {
-      border-bottom: 1px solid var(--line);
-      padding: 9px 8px;
-      text-align: left;
-      vertical-align: top;
-    }
-    .audit-table th {
-      background: var(--bg-alt);
-      font-weight: 700;
-    }
-
-    .poster-frame {
+    /* Curious / Technical Link Card */
+    .tech-callout {
       background: var(--paper);
-      border: 2.2px solid var(--ink);
-      border-radius: 22px;
-      padding: 14px;
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-    .poster-frame img {
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-      display: block;
+      border: 2px dashed var(--line-strong);
+      border-radius: 20px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 18px;
     }
 
     footer {
       border-top: 2px solid var(--ink);
-      padding: 32px 0 48px;
+      padding: 30px 0 46px;
       text-align: center;
       color: var(--sub);
       font-size: 14.5px;
-      margin-top: 28px;
+      margin-top: 32px;
     }
 
     .toast {
@@ -491,7 +534,7 @@
       color: #fff;
       padding: 11px 20px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
@@ -499,10 +542,7 @@
       transition: all 0.2s ease;
       z-index: 100;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
@@ -510,363 +550,320 @@
   <nav class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="#">
-        <span>📰 video-to-summary</span>
-        <span class="brand-badge">v0.1 · 实测跑通</span>
+        <span>📰 视频转文字总结 Skill</span>
+        <span class="brand-tag">零额外付费 · 小白友好</span>
       </a>
       <div class="nav-links">
-        <a href="#pipeline">全景流程图</a>
-        <a href="#prereq">需要什么</a>
-        <a href="#rules">AI 红线规范</a>
-        <a href="#case">公开实测案例</a>
-        <a href="#zero-code">零基础教程</a>
-        <a class="btn-sm" href="https://github.com/zhangdongming0607/video-to-summary" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="#showcase">实际效果</a>
+        <a href="#install">怎么装 & 扔什么给 AI</a>
+        <a href="#cost">要花钱吗？</a>
+        <a href="#web-only">没装 Agent 怎么用</a>
+        <a class="nav-muted" href="./how-it-works.html">技术原理 (选看) ↗</a>
       </div>
     </div>
   </nav>
 
+  <!-- Hero -->
   <header class="hero container">
-    <div class="masthead-bar">
-      <span>支持 B站 / b23分享口令 / 直播回放 / 小宇宙播客 / 本地音视频</span>
-      <strong>★ 免登录抽纯音频 · 离线转写 · 原话逐句对账 ★</strong>
-      <span>Claude Code · Cursor · Codex · 零代码通用</span>
+    <div class="compat-row">
+      ✨ 适用于：<b>腾讯 WorkBuddy</b> · <b>豆包桌面端</b> · <b>字节 Trae</b> · <b>Cursor</b> · <b>Claude</b> 等 AI Agent 工具
     </div>
-
-    <h1 class="hero-title">把几小时的<span class="hl-o">长视频</span>变成<span class="hl-p">零幻觉神仙总结</span></h1>
-    <p class="hero-sub">
-      告别“贴链接报错”与干巴巴的“领导开会纪要”。无论是<span class="mark">直接扔给 AI 助手一键全自动跑完</span>，还是<span class="mark">零编程基础手动三步照抄</span>，这里都把前置准备、避坑细节与公开样张搭好了。
+    <h1>把视频链接扔给你的 AI<br>直接吐出<span class="o">深度总结</span>与<span class="p">报刊风长图</span></h1>
+    <p class="hero-desc">
+      不用懂代码、不用自己扒视频下字幕。给你的 AI 装上这个免费技能包（Skill），再长、再没字幕的 <span class="mark">B 站视频、几小时直播回放、小宇宙播客、本地录屏</span>，扔进去就能自动听完全片、标好时间点、核对真原话！
     </p>
-
-    <div class="launcher">
-      <div class="launcher-head">
-        <div>
-          <span class="pill">最快用法 · 直接扔给 AI</span>
-          <strong style="margin-left:8px;font-size:16px">把链接填进去，复制整段话发给 Claude Code / Cursor / Codex / Trae 即可自动执行：</strong>
-        </div>
-        <a class="btn-secondary" href="./assets/video-to-summary-skill.zip" download>📦 下载离线 Skill 包 (.zip)</a>
-      </div>
-
-      <div class="launcher-row">
-        <input id="videoInput" class="url-input" type="text" placeholder="在此粘贴 B 站视频链接、手机分享口令（如 https://b23.tv/...）或本地视频路径（可留空生成通用口令）">
-        <button class="btn-primary" onclick="copyAiCommand()">📋 一键复制发给 AI 的指令</button>
-      </div>
-
-      <pre id="aiCommandPreview" class="code-preview"></pre>
-
-      <div class="install-strip">
-        <div>
-          💡 想永久装进本机所有 AI 助手？终端运行一行：
-          <code id="uvxCmd">uvx --from git+https://github.com/zhangdongming0607/video-to-summary video-to-summary install</code>
-        </div>
-        <div style="display:flex;gap:8px">
-          <button class="btn-secondary" onclick="copyText(document.getElementById('uvxCmd').innerText)">复制安装命令</button>
-          <a class="btn-secondary" href="./SKILL.md" target="_blank">查看 SKILL.md 原文 ↗</a>
-        </div>
-      </div>
+    <div class="hero-cta">
+      <a class="btn-big" href="./assets/video-to-summary-skill.zip" download>📦 下载 Skill 技能包 (.zip)</a>
+      <a class="btn-big light" href="#install">🪄 查看 1 分钟安装与投喂教程</a>
     </div>
+    <div class="hero-note">完全免费开源 · 无需购买任何第三方语音包或 API 密钥 · Windows 与苹果 Mac 通用</div>
   </header>
 
-  <!-- 1. 全景流程图 -->
-  <section id="pipeline" class="container">
+  <!-- 1. 重点一：案例效果展示 -->
+  <section id="showcase" class="container">
     <div class="sec-head">
-      <span class="pill purple">Pipeline · 全景流程图</span>
-      <h2>一条视频从链接到报刊长图，经历了哪五步？</h2>
-      <p>不走“只抓网页标题硬编”的歪路，每一步都有明确的输入、实测耗时与防翻车检查点。</p>
+      <span class="pill">重点先看 · 实际做出来是什么效果？</span>
+      <h2>告别“干巴巴的开会纪要”，有时间点、有真原话、有长图</h2>
+      <p>我们随手拿手机从 B 站复制了一条 <b>8 分 29 秒、没有任何现成字幕</b>的视频链接扔给装好技能的 AI：</p>
     </div>
 
-    <div class="pipeline">
-      <div class="pipe-step">
-        <span class="pipe-num">STEP 01</span>
-        <h3>免登录抽纯音频</h3>
-        <p>识别 B 站链接 / <code>b23.tv</code> 口令 / 小宇宙 / 本地文件。针对 B 站采用 <b>1MB Range 分片请求</b>直取轻量纯音轨，彻底绕开默认 <code>yt-dlp</code> 必撞的 <code>HTTP 567</code> 报错，绝不下几个 G 的高清画面。</p>
-        <div class="pipe-out">产物：audio.m4a (8分半仅 3.98MB)</div>
-      </div>
-
-      <div class="pipe-step">
-        <span class="pipe-num">STEP 02</span>
-        <h3>16kHz 分窗离线转写</h3>
-        <p>FFmpeg 转为 16kHz 单声道 WAV，通过 <code>uv</code> 自动拉起隔离语音模型（苹果芯片走 <code>mlx-whisper</code>，Win/Linux 走 <code>faster-whisper</code>），按 10 分钟滑窗去重，防超长录播爆内存。</p>
-        <div class="pipe-out">产物：transcript.tsv (精确到秒)</div>
-      </div>
-
-      <div class="pipe-step">
-        <span class="pipe-num">STEP 03</span>
-        <h3>场记分段去噪</h3>
-        <p>超 35 分钟长视频强制按 20~30 分钟分段通读，筛除纯唱歌歌词及伴奏段常见的语音识别幻觉词（如“优优独播剧场”“请点赞订阅”），100% 保住中后段干货与连环梗。</p>
-        <div class="pipe-out">产物：干净口播/干货时间线</div>
-      </div>
-
-      <div class="pipe-step">
-        <span class="pipe-num">STEP 04</span>
-        <h3>撰稿 + 原话对账</h3>
-        <p>按干货逻辑模块或直播高光小报体例成文，每条强制绑定 <code>[HH:MM:SS]</code>。<b>双引号内每句金句必须回查 transcript.tsv 逐字核对</b>（只修同音错字，模糊词严禁硬猜入引号）。</p>
-        <div class="pipe-out">产物：summary.md + 核对无误原话</div>
-      </div>
-
-      <div class="pipe-step">
-        <span class="pipe-num">STEP 05</span>
-        <h3>报刊长图超清渲染</h3>
-        <p>填入 <code>1080px</code> 暖米色报刊 HTML 模板，调用本机 Chrome / Edge 无头渲染 2 倍分辨率截图并自动裁切底边，AI 读图自检无折行、无截断后交付。</p>
-        <div class="pipe-out">产物：summary-card.png (2160px宽)</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. 需要什么 -->
-  <section id="prereq" class="container">
-    <div class="sec-head">
-      <span class="pill blue">Prerequisites · 需要准备什么？</span>
-      <h2>两类人群对号入座，照单准备不踩坑</h2>
-      <p>有 AI 编程/桌面助手的朋友装一次永久全自动；完全不碰代码的朋友走右侧图形工具三步搞定。</p>
+    <div class="bad-vs-good">
+      <strong style="color:var(--crimson);font-size:16px">❌ 没装这个技能前，普通 AI 总结出来的“废话文学”（甚至直接报错说读不了视频）：</strong>
+      <p class="bad-quote">“该视频主要讨论了曼联近期的一场比赛。UP主首先回顾了赛前球迷抗议事件，随后对比了芒特与多古的技术特点，接着分析了球队的战术以及球员表现，最后呼吁大家保持良好心态并在生活中多鼓励他人。” —— <b>梗全丢了、比喻全没了，想回看精彩片段也不知道在第几分钟！</b></p>
     </div>
 
-    <div class="grid-2">
+    <div class="showcase-grid">
+      <!-- 左栏：带秒数跳转的鲜活总结 -->
       <div class="card">
-        <span class="pill">路线一 · 我有 AI 助手（全自动 Skill）</span>
-        <h3>适用：Claude Code / Cursor / Codex / Trae / Antigravity</h3>
-        <ul class="check-list">
-          <li><b>1. Python 3.9+</b>：macOS 自带或装 Homebrew 即有；Windows 可从应用商店或官网安装。</li>
-          <li><b>2. FFmpeg</b>（抽纯音轨必装）：<br>
-            macOS：<code>brew install ffmpeg</code> ｜ Windows：<code>winget install Gyan.FFmpeg</code>
-          </li>
-          <li><b>3. uv</b>（自动管理 Whisper 语音模型，<b>免手动配虚拟环境</b>）：<br>
-            macOS：<code>brew install uv</code> ｜ Windows：<code>winget install astral-sh.uv</code>
-          </li>
-          <li><b>4. Chrome 或 Edge 浏览器</b>（可选）：仅在需要把总结渲染成报刊风 PNG 长图时调用。</li>
-          <li><b>5. 零密钥免登录</b>：默认完全在本地离线转写，不需要填任何 API Key，也不需要导出 B 站账号 Cookie！</li>
-        </ul>
-      </div>
+        <span class="pill sage">✅ 成品一 · 带秒数直跳的真原话总结</span>
+        <h3>每个看点都能点回原视频那一秒，双引号绝不瞎编</h3>
 
-      <div class="card">
-        <span class="pill sage">路线二 · 纯零基础群友（0 代码图形界面）</span>
-        <h3>适用：不装命令行，用网页与现成免费软件</h3>
-        <ul class="check-list">
-          <li><b>1. 取轻量音频工具：<a href="https://bili23.scott-sloan.cn/doc/releases.html" target="_blank" rel="noopener">Bili23-Downloader ↗</a></b><br>
-            免费开源无广告，国内官网秒开，Win/Mac 双端通用（⚠️ 避坑：老版 <code>DownKyi</code> 停留在 2023 年无 Mac 版，<code>BBDown</code> 已归档停更）。<br>
-            👉 <b>关键操作</b>：粘贴 B 站链接弹窗解析后，<b>关掉「下载视频流」、只开「下载音频流」</b>，3 小时录播音频仅几十 MB！
-          </li>
-          <li><b>2. 免费语音转文字：<a href="https://tingwu.aliyun.com" target="_blank" rel="noopener">通义听悟 ↗</a> 或 飞书妙记</b><br>
-            把刚才几 MB 的音频文件拖进去转写（听悟每日登录送免费时长，支持数小时长录音）。<br>
-            👉 <b>关键操作</b>：点导出文字稿时，<b>一定要勾选「包含时间戳」</b>！
-          </li>
-          <li><b>3. 任意长文本大模型：Kimi / DeepSeek / 豆包 / Gemini</b><br>
-            把导出的带时间文字稿拖进去，复制下方现成的「去班味 Prompt」即可出稿！
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. AI 红线规范：要做什么 vs 不要做什么 -->
-  <section id="rules" class="container">
-    <div class="sec-head">
-      <span class="pill crimson">Guardrails · 把 Skill 扔进 AI 后会发生什么？</span>
-      <h2>明确立规矩：AI 立即知道「要做什么」与「不要做什么」</h2>
-      <p>以下红线已直接写进仓库根目录的 <code>SKILL.md</code>，防止 AI 偷懒、撞反爬报错或胡编金句。</p>
-    </div>
-
-    <div class="grid-2">
-      <div class="card do-card">
-        <span class="pill sage">✅ 要求 AI 必须要做的事（DO）</span>
-        <h3>守住完整性与真实度</h3>
-        <div class="do-item">
-          <span class="badge-icon">✓</span>
-          <div><b>先检环境再跑脚本</b>：自动检测 <code>python3 / ffmpeg / uv</code>，缺哪项直接给出一键安装指令，不抛晦涩报错。</div>
-        </div>
-        <div class="do-item">
-          <span class="badge-icon">✓</span>
-          <div><b>核验转写覆盖整支视频</b>：生成四列 <code>transcript.tsv</code> 后，必须核对最后一行秒数与总时长吻合，杜绝只转前几分钟。</div>
-        </div>
-        <div class="do-item">
-          <span class="badge-icon">✓</span>
-          <div><b>超 35 分钟长视频强制分段去噪</b>：按 20~30 分钟分段摘录，剔除纯唱歌歌词与伴奏幻觉词（如“优优独播剧场”），保住后半场全部重点。</div>
-        </div>
-        <div class="do-item">
-          <span class="badge-icon">✓</span>
-          <div><b>双引号金句逐句回查对账</b>：每个 <code>“...”</code> 原话必须在对应秒数找到原句——允许修同音错字，听不清的词一律改用无引号间接叙述。</div>
-        </div>
-        <div class="do-item">
-          <span class="badge-icon">✓</span>
-          <div><b>出图后强制视觉复检</b>：渲染 PNG 长图后必须打开图片检查标题有无折行、底部有无截断，合格后再交付。</div>
-        </div>
-      </div>
-
-      <div class="card dont-card">
-        <span class="pill crimson">❌ 严禁 AI 触碰的红线（DO NOT）</span>
-        <h3>堵死常见的翻车与瞎编套路</h3>
-        <div class="dont-item">
-          <span class="badge-icon">✕</span>
-          <div><b>严禁只看标题和简介盲猜</b>：未登录时 B 站接口只返回弹幕不返回 AI 字幕，没跑完真实转写前绝不允许装懂硬编。</div>
-        </div>
-        <div class="dont-item">
-          <span class="badge-icon">✕</span>
-          <div><b>严禁裸跑默认 yt-dlp 拉无登录 B 站音轨</b>：实测会在 CDN 连报 10 次 <code>HTTP Error 567</code> 失败，必须走内置分片 Range 下载器。</div>
-        </div>
-        <div class="dont-item">
-          <span class="badge-icon">✕</span>
-          <div><b>严禁乱下几个 GB 的高清视频画面</b>：转文字只需要几十 MB 的纯音轨，不浪费用户硬盘和网速。</div>
-        </div>
-        <div class="dont-item">
-          <span class="badge-icon">✕</span>
-          <div><b>严禁写成“领导开会纪要”与伪造原话</b>：禁止“作者首先探讨了XX、表达了展望”等空话；禁止把 AI 概括句塞进双引号冒充原话。</div>
-        </div>
-        <div class="dont-item">
-          <span class="badge-icon">✕</span>
-          <div><b>严禁私自把本地录音传上云端</b>：默认 100% 走本机离线 Whisper，保护本地录屏与会议录音隐私。</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. 公开实测完整案例 -->
-  <section id="case" class="container">
-    <div class="sec-head">
-      <span class="pill">Public Case · 公开实测案例全解剖</span>
-      <h2>实测一条无字幕 B 站视频，最后做出来是什么样？</h2>
-      <p>测试对象：<code>BV1BZCMzmExT</code>（时长 <code>08:29</code>，无现成 CC 字幕）。左侧可切换查看每一步的真实中间产物，右侧为最终自动生成的报刊长图。</p>
-    </div>
-
-    <div class="case-layout">
-      <div class="card">
-        <div class="tabs">
-          <button class="tab-btn active" onclick="switchTab(event, 'tab-log')">① 运行耗时与元数据</button>
-          <button class="tab-btn" onclick="switchTab(event, 'tab-tsv')">② 原始转写稿 (308句)</button>
-          <button class="tab-btn" onclick="switchTab(event, 'tab-audit')">③ 同音错字原话对账</button>
-          <button class="tab-btn" onclick="switchTab(event, 'tab-md')">④ 带秒数直跳 Markdown</button>
+        <div class="input-demo-chip">
+          <b>📥 你扔给 AI 的东西（就这一条手机分享口令）：</b><br>
+          <code>【看曼联学做人：少索取多肯定，哄对情绪才有惊喜-哔哩哔哩】 https://www.bilibili.com/video/BV1BZCMzmExT/</code>
         </div>
 
-        <!-- Tab 1 -->
-        <div id="tab-log" class="tab-panel active">
-          <p style="margin-top:0;font-size:14.5px;color:var(--sub)">直接把手机端复制的分享口令喂给 <code>prepare_transcript.py</code>，全程免登录 <b>26 秒</b>跑完：</p>
-          <pre class="code-preview">$ python3 scripts/prepare_transcript.py \
-  "【看曼联学做人：少索取多肯定，哄对情绪才有惊喜-哔哩哔哩】 https://www.bilibili.com/video/BV1BZCMzmExT/?share_source=copy_web" \
-  -o examples/public-case-BV1BZCMzmExT
+        <div class="result-excerpt">
+          <div class="item">
+            <b>1. 赛前“堵门”阴差阳错给足情绪张力</b>
+            <a class="ts-badge" href="https://www.bilibili.com/video/BV1BZCMzmExT/?t=45" target="_blank">▶ 00:00:45 点此听原声</a><br>
+            死忠球迷因季票被收抗议高层而非球员：<span class="mark">“我们不是暴徒，我的工作是跟孩子打交道的”</span>。球员先松口气，转念一想<span class="mark">“高层神出鬼没的不好堵，我们这好堵”</span>，心态一松一紧反而彻底激活开场状态。
+          </div>
 
-[正在访问 B 站页面获取会话与稿件信息] BV1BZCMzmExT (P1)
-[正在下载纯音频流] 3.98 MB（耗时 8.4s，1MB Range 分片直拉）
-[正在提取 16kHz 单声道人声 WAV]
-[ASR] 转写分片 1/1 (0s ~ 509s) via mlx-whisper-large-v3-turbo...
-[全部完成] 共 308 条带时间戳字幕（转写耗时 17.58s） -> transcript.tsv</pre>
-          <p style="font-size:14px;margin-bottom:0">
-            📂 完整案例文件均已在仓库开源：<a href="https://github.com/zhangdongming0607/video-to-summary/tree/main/examples/public-case-BV1BZCMzmExT" target="_blank" rel="noopener">前往 GitHub 查看 examples/public-case-BV1BZCMzmExT ↗</a>
-          </p>
-        </div>
+          <div class="item">
+            <b>2. 左路换芒特：温泉联谊神比喻讲透“球商代差”</b>
+            <a class="ts-badge" href="https://www.bilibili.com/video/BV1BZCMzmExT/?t=176" target="_blank">▶ 00:02:56 点此听原声</a><br>
+            多古身体好能冲，但不知道往哪冲。讲究面子的库尼亚带多古搭档，就像去温泉联谊正跟姑娘聊亲近大自然，<span class="mark">“多古跟那儿啪啪地扎猛子，一会儿一抹脸：兄弟，我这蛙泳怎么样？”</span> 换上球商在线的芒特后左路瞬间顺畅。
+          </div>
 
-        <!-- Tab 2 -->
-        <div id="tab-tsv" class="tab-panel">
-          <p style="margin-top:0;font-size:14.5px;color:var(--sub)">产出的 <code>transcript.tsv</code> 含精确起止秒数与 <code>HH:MM:SS</code>（节选头尾真实行，可见未修前的语音同音字）：</p>
-          <pre class="code-preview">0.00	3.90	00:00:00	还有谁?
-4.40	13.50	00:00:04	随着曼联主场狂胜英超禁旅考文锤,在积分榜上已经悄悄摸到了距离榜首阿森纳,只差一场的位置。
-31.44	34.28	00:00:31	从刚开始的绵羊放了山羊屁
-34.28	35.88	00:00:34	洋气带骚气
-135.98	137.40	00:02:15	但多谷冲刺的时候
-137.40	138.74	00:02:17	他不知道往哪冲
-138.74	140.08	00:02:18	也不知道什么时候冲
-176.28	178.00	00:02:56	多古跟那儿啪啪的扎猛子
-179.64	181.04	00:02:59	我这挖泳怎么样
-211.52	215.90	00:03:31	主教练太容易被训练里的假象蒙蔽双眼了
-360.86	363.20	00:06:00	拥有球伤的芒特常有
-363.20	365.86	00:06:03	但是拥有健康的芒特不常有
-492.46	494.56	00:08:12	你挑人家确实有的这个常数夸
-496.90	498.36	00:08:16	人家一名五 你说人身材伪安
-506.74	509.46	00:08:26	咱一块看半脸 一块学东西吧</pre>
-        </div>
-
-        <!-- Tab 3 -->
-        <div id="tab-audit" class="tab-panel">
-          <p style="margin-top:0;font-size:14.5px;color:var(--sub)">成稿前强制回查 <code>transcript.tsv</code>：修掉同音错字，拦截听不清的模糊词不入引号：</p>
-          <div style="overflow-x:auto">
-            <table class="audit-table">
-              <thead>
-                <tr><th>时间戳</th><th>ASR 原始识别</th><th>核对后处理</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><code>00:01:36</code></td><td>高层神书鬼没的不好赌</td><td>🔧 修同音字：<b>“高层神出鬼没的不好堵，我们这好堵”</b></td></tr>
-                <tr><td><code>00:02:56</code></td><td>一会儿一昏脸…我这挖泳怎么样</td><td>🔧 修同音字：<b>“一会儿一抹脸：兄弟，我这蛙泳怎么样？”</b></td></tr>
-                <tr><td><code>00:05:48</code></td><td>避费属于…慎保型球员…他好我也好</td><td>🛡️ <b>防幻觉拦截</b>：<code>慎保型</code>模糊不硬猜入引号，改引清晰的<b>“他好我也好”</b></td></tr>
-                <tr><td><code>00:06:00</code></td><td>拥有球伤的芒特常有</td><td>🔧 修同音字：<b>“拥有球商的芒特常有，但是拥有健康的芒特不常有”</b></td></tr>
-                <tr><td><code>00:08:12</code></td><td>挑人家确实有的这个常数夸</td><td>🔧 修同音字：<b>“挑人家确实有的这个长处夸”</b></td></tr>
-              </tbody>
-            </table>
+          <div class="item">
+            <b>3. 看球悟出的处世哲学：零期待 + 挑真长处夸</b>
+            <a class="ts-badge" href="https://www.bilibili.com/video/BV1BZCMzmExT/?t=492" target="_blank">▶ 00:08:12 点此听原声</a><br>
+            对情绪化的球队<span class="mark">“除了支持、爱、照顾情绪，其他方面不能有任何形式的索取”</span>；现实中夸家人同事得<span class="mark">“挑人家确实有的这个长处夸”</span>——<span class="mark">“在互联网上串行，在现实中串容易挨揍”</span>。
           </div>
         </div>
-
-        <!-- Tab 4 -->
-        <div id="tab-md" class="tab-panel">
-          <p style="margin-top:0;font-size:14.5px;color:var(--sub)">文字版每个时间戳都拼好了 B 站 <code>?t=秒数</code> 参数，点一下直达原视频那一秒验证原声：</p>
-          <div class="prompt-area" style="max-height:340px;border-color:var(--line-strong)"><b>1. 赛前“堵门事件”阴差阳错给足情绪张力</b> [<a href="https://www.bilibili.com/video/BV1BZCMzmExT/?t=45" target="_blank">00:00:45 ↗</a>]
-死忠球迷因季票被收、拉横幅被赶而抗议高层：“我们不是暴徒，我的工作是跟孩子打交道的” [<a href="https://www.bilibili.com/video/BV1BZCMzmExT/?t=60" target="_blank">00:01:00 ↗</a>]。球员得知矛头冲高层先松口气，转念一想“高层神出鬼没的不好堵，我们这好堵” [<a href="https://www.bilibili.com/video/BV1BZCMzmExT/?t=96" target="_blank">00:01:36 ↗</a>]，松紧交替激活状态。
-
-<b>2. 左路换芒特：温泉联谊神比喻讲透“球商代差”</b> [<a href="https://www.bilibili.com/video/BV1BZCMzmExT/?t=109" target="_blank">00:01:49 ↗</a>]
-“但多古冲刺的时候，他不知道往哪冲，也不知道什么时候冲” [<a href="https://www.bilibili.com/video/BV1BZCMzmExT/?t=135" target="_blank">00:02:15 ↗</a>]。库尼亚带多古就像去温泉联谊正聊大自然，“多古跟那儿啪啪地扎猛子，一会儿一抹脸：兄弟，我这蛙泳怎么样？” [<a href="https://www.bilibili.com/video/BV1BZCMzmExT/?t=176" target="_blank">00:02:56 ↗</a>]
-
-<b>3. 40米中位逼抢可复制，三大变数不可复制</b> [<a href="https://www.bilibili.com/video/BV1BZCMzmExT/?t=305" target="_blank">00:05:05 ↗</a>]
-“拥有球商的芒特常有，但是拥有健康的芒特不常有” [<a href="https://www.bilibili.com/video/BV1BZCMzmExT/?t=359" target="_blank">00:05:59 ↗</a>]；看球与处世同理：零索取期待 + “挑人家确实有的这个长处夸” [<a href="https://www.bilibili.com/video/BV1BZCMzmExT/?t=492" target="_blank">00:08:12 ↗</a>]。</div>
-        </div>
       </div>
 
-      <div class="poster-frame">
-        <div style="font-family:var(--display);font-size:20px;margin-bottom:10px">👇 最终自动渲染产出的 2x 报刊长图成品</div>
-        <a href="./assets/demo-summary-card.png" target="_blank" title="点击查看 2160px 原图">
-          <img src="./assets/demo-summary-card.png" alt="BV1BZCMzmExT 实测总结长图样张">
+      <!-- 右栏：报刊长图成品 -->
+      <div class="poster-showcase">
+        <div style="margin:6px 0 12px">
+          <span class="pill purple">✅ 成品二 · 自动排版生成的报刊高清长图</span>
+          <div style="font-size:14px;color:var(--sub);margin-top:6px">AI 自动写好版面并截图裁边，保存就能直接发微信群 / 小红书（点击看大图）</div>
+        </div>
+        <a href="./assets/demo-summary-card.png" target="_blank" title="点击查看高清大图">
+          <img src="./assets/demo-summary-card.png" alt="AI自动生成的报刊风视频总结长图">
         </a>
       </div>
     </div>
+
+    <div class="feature-strip">
+      <div class="feat-mini">
+        <b>🎤 几小时直播回放也能啃</b>
+        哪怕是 3 小时的歌回或杂谈录播，也能自动滤掉纯唱歌歌词和背景杂音，把中间和尾声的聊天好梗全挑出来做成《号外小报》。
+      </div>
+      <div class="feat-mini">
+        <b>🔍 原话对账，拒绝 AI 胡编</b>
+        所有放进双引号“ ”里的金句，AI 都会自动回查原始听写稿，顺手修掉“常数夸→长处夸”这类同音错别字，绝不自己瞎编台词。
+      </div>
+      <div class="feat-mini">
+        <b>📱 各种链接和本地文件通吃</b>
+        手机 B 站复制的 <code>b23.tv</code> 口令、多 P 视频、小宇宙播客链接，或者电脑里的会议录屏（MP4）、手机录音（M4A）都能直接扔！
+      </div>
+    </div>
   </section>
 
-  <!-- 5. 零基础手动复制 Prompt 模板与一图流海报 -->
-  <section id="zero-code" class="container">
+  <!-- 2. 重点二：安装流程 & 扔什么给 Agent 工具 -->
+  <section id="install" class="container">
     <div class="sec-head">
-      <span class="pill sage">Zero-Code · 零基础群友直接抄作业区</span>
-      <h2>不用装代码工具？复制这两套「去班味」Prompt 就够了</h2>
-      <p>在通义听悟 / 飞书妙记导出勾选「包含时间戳」的文字稿后，连同下面任意一套模板发给 Kimi / DeepSeek / 豆包 / Gemini。</p>
+      <span class="pill blue">手把手教程 · 1 分钟装好</span>
+      <h2>怎么装进你的 AI？平时到底「扔什么」给它？</h2>
+      <p>不用懂复杂原理，只需要做一次「导入技能包」，以后每次只扔视频链接就行。</p>
     </div>
 
-    <div class="grid-2" style="margin-bottom:28px">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <span class="pill blue">模板一 · 干货网课 / 播客 / 深度访谈</span>
-          <button class="btn-secondary" onclick="copyText(document.getElementById('promptDry').innerText)">📋 复制这套模板</button>
+    <!-- Step 1: 安装 -->
+    <div class="card" style="margin-bottom:24px">
+      <div class="step-banner">
+        <span class="step-circle">1</span>
+        <div>
+          <h3 style="margin:0">第一步（只做一次）：把技能包装进你的 Agent 工具</h3>
+          <div style="font-size:14.5px;color:var(--sub)">点选你正在用的软件，照着点两下鼠标就装完了：</div>
         </div>
-        <div id="promptDry" class="prompt-area">这是一份视频的语音转写稿（含时间戳，可能有少量语音识别同音错字）。请帮我整理一份深度省流笔记，严格遵守以下要求：
+      </div>
 
-1. 【拒绝流水账与公文腔】：严禁写“作者探讨了XX、分析了XX”这种空洞套话！直接写出具体的结论、原因、对比案例、生动比喻或关键数字。
-2. 【按逻辑模块重组】：把零散聊到的同一个议题归并成 4～7 个清晰的主题版块，每个版块起一个直击结论的标题。
-3. 【强制保留时间戳】：每个核心观点和案例末尾，必须附上原文对应的起始时间 [HH:MM:SS]，并确保覆盖到视频中后段内容，不准虎头蛇尾。
-4. 【原话金句保真】：挑出最犀利、最有画面感的原话放进双引号“ ”里——允许把明显的语音识别同音错字修正为正确汉字，但严禁篡改原意、改写句式或把两句不相干的话硬拼成一句！</div>
+      <div class="tool-tabs">
+        <button class="tool-tab active" onclick="switchTool(event, 'tool-workbuddy')">🟢 腾讯 WorkBuddy</button>
+        <button class="tool-tab" onclick="switchTool(event, 'tool-trae')">🔵 字节 Trae (含国内版)</button>
+        <button class="tool-tab" onclick="switchTool(event, 'tool-doubao')">🟣 豆包 (桌面端 / 网页版)</button>
+        <button class="tool-tab" onclick="switchTool(event, 'tool-cursor')">🟠 Cursor / Claude / 其他</button>
+      </div>
+
+      <!-- WorkBuddy -->
+      <div id="tool-workbuddy" class="tool-panel active">
+        <ol class="guide-steps">
+          <li>先点此下载技能压缩包：<a class="btn-sm-action" href="./assets/video-to-summary-skill.zip" download>📦 下载 video-to-summary-skill.zip</a>（下载后<b>不用解压</b>）；</li>
+          <li>打开电脑上的 <b>WorkBuddy</b> 客户端，点击左侧边栏的 <b>「技能（Skills）」</b> 图标；</li>
+          <li>点击页面上的 <b>「添加技能」 → 「上传技能」</b>，把刚才下载的 <code>video-to-summary-skill.zip</code> 拖进去，自动安全扫描通过后就装好啦！</li>
+        </ol>
+      </div>
+
+      <!-- Trae -->
+      <div id="tool-trae" class="tool-panel">
+        <ol class="guide-steps">
+          <li>先点此下载技能压缩包：<a class="btn-sm-action" href="./assets/video-to-summary-skill.zip" download>📦 下载 video-to-summary-skill.zip</a>；</li>
+          <li>打开 <b>Trae（或 Trae 国内版）</b>，点击右上角小齿轮 <b>「设置」</b>；</li>
+          <li>在左侧菜单点 <b>「规则和技能（Rules &amp; Skills）」 → 「技能（Skills）」 → 「导入」</b>，选择刚下载的 <code>.zip</code> 压缩包即可完成安装！</li>
+        </ol>
+      </div>
+
+      <!-- Doubao -->
+      <div id="tool-doubao" class="tool-panel">
+        <ol class="guide-steps">
+          <li><b>如果你用的是「豆包桌面端 · 工作/Agent 任务模式」</b>（能操作你电脑本地文件的模式）：<br>
+            下载 <a href="./assets/video-to-summary-skill.zip" download><b>video-to-summary-skill.zip</b></a> 解压后，在任务对话框里把文件夹拖给它，或者直接复制下方「勾选免安装开关」的一步到位口令发给它。</li>
+          <li><b>⚠️ 如果你用的是「手机豆包 App」或「普通网页聊天版豆包」</b>：<br>
+            因为普通聊天框没法在你电脑后台自动下载视频声音，请直接看本页下方的 <a href="#web-only"><b>「没有桌面 Agent？网页版豆包 3 步照抄法 ↓」</b></a>，先用免费工具转出文字稿再扔给豆包，一样能写出超棒的总结！</li>
+        </ol>
+      </div>
+
+      <!-- Cursor / Claude -->
+      <div id="tool-cursor" class="tool-panel">
+        <p style="margin:0 0 10px;font-size:15.5px">用 <b>Cursor / Claude Code / Claude 桌面版 / OpenClaw</b> 的朋友更省事——<b>连压缩包都不用自己下</b>，直接复制下面这句话发给你的 AI，让它自己装好：</p>
+        <div class="code-box" id="autoInstallPrompt">请帮我从 https://github.com/zhangdongming0607/video-to-summary 下载并安装 video-to-summary 技能包到我的全局 skills 目录；如果我电脑里还缺提取音频或语音转文字所需的免费小工具，请用大白话告诉我并帮我自动装好。</div>
+        <div style="margin-top:10px">
+          <button class="btn-sm-action" onclick="copyText(document.getElementById('autoInstallPrompt').innerText)">📋 复制这句让 AI 自动帮你装</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: 平时扔什么给 Agent -->
+    <div class="card">
+      <div class="step-banner">
+        <span class="step-circle">2</span>
+        <div>
+          <h3 style="margin:0">第二步（平时每次用）：你只需要往对话框里「扔这个」！</h3>
+          <div style="font-size:14.5px;color:var(--sub)">装好技能后，下面这 4 种东西你随便往 AI 聊天框里一扔就能跑：</div>
+        </div>
+      </div>
+
+      <div class="throw-grid">
+        <div class="throw-chip">
+          <b>📺 B 站视频 / 分 P 链接</b>
+          比如 <code>https://www.bilibili.com/video/BV...</code>
+        </div>
+        <div class="throw-chip">
+          <b>📱 手机复制的分享口令</b>
+          连标题带 <code>b23.tv</code> 短链整段粘进去就行，不用删字
+        </div>
+        <div class="throw-chip">
+          <b>🎙️ 小宇宙播客单集链接</b>
+          粘贴单集分享网址，自动提取原声听写总结
+        </div>
+        <div class="throw-chip">
+          <b>💻 电脑里的本地音视频</b>
+          直接把 <code>.mp4</code> 录屏、<code>.m4a/.mp3</code> 录音拖进对话框
+        </div>
+      </div>
+
+      <div class="copy-builder">
+        <div style="font-weight:700;margin-bottom:10px;font-size:16px">
+          👇 懒人口令生成器：把你想总结的视频链接粘进去，点按钮复制整段话扔给 Agent 工具就行：
+        </div>
+        <div class="input-row">
+          <input id="videoUrlInput" class="url-input" type="text" placeholder="在此粘贴视频链接、手机 b23.tv 分享文案，或留空复制通用口令...">
+          <button class="btn-big" style="padding:11px 22px;font-size:15px" onclick="copyThrowPrompt()">📋 一键复制扔给 Agent 的话</button>
+        </div>
+        <label style="display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;user-select:none">
+          <input type="checkbox" id="noInstallToggle" onchange="updateThrowPreview()">
+          <span>我还没导入上面的 <code>.zip</code> 技能包，帮我生成<b>「让 AI 自己读在线规则并直接总结」</b>的一步到位口令</span>
+        </label>
+        <pre id="throwPreview" class="code-box"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 重点三：还需要什么额外的付费工具和步骤？ -->
+  <section id="cost" class="container">
+    <div class="sec-head">
+      <span class="pill sage">大白话交底 · 零套路</span>
+      <h2>还需要买额外的付费工具吗？还有什么隐藏步骤？</h2>
+      <p>很多朋友怕装完发现还要绑信用卡、买语音时长包或者配一堆密钥——这里一次性说清楚：</p>
+    </div>
+
+    <div class="cost-grid">
+      <div class="card">
+        <span class="price-tag">¥ 0 元</span>
+        <h3>不需要任何额外付费工具或密钥</h3>
+        <p style="font-size:15px;color:var(--sub);margin:0">
+          • <b>提取视频声音</b>：免费（免登录，不用开 B 站大会员）。<br>
+          • <b>语音转成文字</b>：免费（直接用你自己电脑在本地离线听写，<b>不用</b>去讯飞、阿里云或 OpenAI 充钱买语音包，<b>不用填任何 API Key</b>）。<br>
+          • <b>排成报刊长图</b>：免费（自动调用你电脑上原有的 Chrome 或 Edge 浏览器截图，不用买做图会员）。
+        </p>
       </div>
 
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <span class="pill">模板二 · 直播回放 / 歌回杂谈 / 吃瓜小报</span>
-          <button class="btn-secondary" onclick="copyText(document.getElementById('promptLive').innerText)">📋 复制这套模板</button>
-        </div>
-        <div id="promptLive" class="prompt-area">这是一场直播回放的语音转写稿（含时间戳）。因为包含唱歌和背景音乐，稿子里混杂了歌词、同音错字，以及伴奏期间语音识别误听出的幻觉套话（如“优优独播剧场”“请不吝点赞订阅”等）。请帮我写一份生动鲜活的「本场高光吃瓜小报」：
+        <span class="price-tag">仅用原有 AI</span>
+        <h3>唯一消耗的只有你自己的 Agent</h3>
+        <p style="font-size:15px;color:var(--sub);margin:0">
+          文字总结这一步是由你正在使用的 AI 工具自己来写的：<br>
+          • 如果你用 <b>腾讯 WorkBuddy、字节 Trae 国内版、豆包</b>，直接用它们<b>自带的免费额度</b>就足够跑了！<br>
+          • 如果你平时本来就订了 Cursor 或 Claude 会员，也只是正常聊一次天，<b>绝无任何二次收费</b>。
+        </p>
+      </div>
 
-1. 【先筛噪音】：自动忽略纯唱歌歌词与伴奏乱码，只聚焦主播在歌曲间隙的真实聊天口播、翻车救场、立 flag 打脸、连环梗和弹幕互动。
-2. 【挑出 5～8 个有头有尾的故事点】：把前因后果串起来讲透，每条配一个报刊风栏目签（如【头版头条】【吃瓜速报】【封底花絮】）和吸睛短标题，末尾标上准确时间戳 [HH:MM:SS]。
-3. 【引号铁律】：双引号“ ”里只能放主播真说过的话（可修明显同音错字，绝不允许脑补改写找不到出处的金句）！</div>
+      <div class="card">
+        <span class="price-tag">首次 2 分钟</span>
+        <h3>唯一额外步骤：首次点一次“同意”</h3>
+        <p style="font-size:15px;color:var(--sub);margin:0">
+          第一次总结视频时，AI 需要在电脑上调用两个免费的开源听写小组件，并自动下载一次免费离线语音模型（约 1.5GB，<b>只下第一回</b>，以后断网都能听写）。<br>
+          <b>你不用自己找安装包！</b>电脑里如果缺，AI 会主动用大白话问你“要不要帮你自动装好”，你回一句<b>“好”</b>等两分钟，以后就永久秒跑了。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 纯聊天框（无桌面 Agent）兜底教程 -->
+  <section id="web-only" class="container">
+    <div class="sec-head">
+      <span class="pill purple">备用方案 · 手机党 / 纯网页聊天框用户</span>
+      <h2>没装桌面 Agent 软件？只用网页版豆包 / Kimi 也能三步照抄</h2>
+      <p>如果你只用手机或普通网页聊天框（没法让 AI 自动在电脑后台抽音频），按下面 3 步免费手动配合，效果一样吊打默认总结：</p>
+    </div>
+
+    <div class="card" style="margin-bottom:24px">
+      <ol class="guide-steps">
+        <li><b>第 1 步（只下轻量纯声音，别下几个 G 的视频）</b>：电脑装免费无广告软件 <a href="https://bili23.scott-sloan.cn/doc/releases.html" target="_blank" rel="noopener"><b>Bili23-Downloader ↗</b></a>（国内官网秒开，Win/Mac 都有）。复制 B 站链接自动弹窗后，<b>把「下载视频流」关掉、只开「下载音频流」</b>，3 小时录播音频只有几十 MB，半分钟下完！</li>
+        <li><b>第 2 步（免费转成带时间点的文字稿）</b>：打开阿里的免费网站 <a href="https://tingwu.aliyun.com" target="_blank" rel="noopener"><b>通义听悟 ↗</b></a>（每天登录送免费时长）或 <b>飞书妙记</b>，把刚才的音频拖进去。转完点「导出文字稿」——<b>⚠️ 一定要勾选「包含时间戳」！</b></li>
+        <li><b>第 3 步（扔给豆包 / Kimi / DeepSeek）</b>：把导出的文字稿文件拖进聊天框，再复制下面任意一套「去班味模板」发给它：</li>
+      </ol>
+
+      <div class="grid-2" style="margin-top:18px">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <b>📘 模板 A：看网课 / 播客 / 深度干货用</b>
+            <button class="btn-sm-action" onclick="copyText(document.getElementById('tplA').innerText)">复制模板 A</button>
+          </div>
+          <div id="tplA" class="prompt-box">这是一份带时间戳的视频语音转写稿（可能有少量同音错别字）。请帮我整理一份深度省流笔记：
+1. 拒绝“作者探讨了XX”这种空洞开会纪要！直接写出具体结论、原因、案例、比喻或数字。
+2. 按逻辑主题合并成 4～7 个版块，每条末尾必须保留原文起始时间 [HH:MM:SS]，中后段内容不准漏掉。
+3. 挑出最精彩的原话放进双引号“ ”里——只允许修正明显的同音错别字，严禁篡改原意或自己编造金句！</div>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <b>📙 模板 B：看直播回放 / 歌回吃瓜用</b>
+            <button class="btn-sm-action" onclick="copyText(document.getElementById('tplB').innerText)">复制模板 B</button>
+          </div>
+          <div id="tplB" class="prompt-box">这是一场直播回放的语音转写稿（含时间戳）。请自动忽略纯唱歌歌词和伴奏乱码（如“优优独播剧场”），帮我写一份生动有趣的「本场高光吃瓜小报」：
+1. 挑出 5～8 个有头有尾的聊天梗、翻车救场、立 flag 打脸或弹幕互动，把前因后果讲透。
+2. 每条配一个报刊栏目签（如【头版头条】【吃瓜速报】）和吸睛小标题，末尾标上准确时间 [HH:MM:SS]。
+3. 双引号“ ”里只能放主播真说过的话（可修明显同音错字，绝不允许脑补改写）！</div>
+        </div>
       </div>
     </div>
 
-    <div class="card" style="text-align:center">
-      <span class="pill purple">保存发群 · 一图流省流海报</span>
-      <h3 style="margin-bottom:6px">微信群友懒人速查卡（长按或点击可保存高清原图）</h3>
-      <p style="color:var(--sub);margin-top:0;margin-bottom:20px">把怎么拿音频、四个零门槛工具、去班味指令与《番薯号外小报》四棒幕后浓缩进了一张图里：</p>
-      <a href="./assets/guide-poster.png" target="_blank" title="点击打开高清原图">
-        <img src="./assets/guide-poster.png" alt="三步把长视频变成神仙总结一图流海报" style="max-width:680px;width:100%;height:auto;border-radius:14px;border:2px solid var(--ink)">
-      </a>
+    <!-- 原理分流入口 -->
+    <div class="tech-callout">
+      <div style="max-width:700px">
+        <div style="font-family:var(--display);font-size:24px;margin-bottom:4px">🔬 对背后的技术原理感兴趣？（选看）</div>
+        <div style="color:var(--sub);font-size:15px">
+          为什么直接贴 B 站链接给普通网页 AI 十有八九会报错或瞎编？群里的《番薯号外小报》全自动四棒流水线是怎么防幻觉、防漏看后半段的？底层工程细节已单独拆出，不占新手篇幅。
+        </div>
+      </div>
+      <a class="btn-big light" href="./how-it-works.html">阅读《技术原理与工程拆解》 →</a>
     </div>
   </section>
 
   <footer>
     <div class="container">
       <div style="font-family:var(--display);font-size:22px;color:var(--ink);margin-bottom:8px">
-        video-to-summary · 听见真原话，留住真重点
+        video-to-summary · 让每个人都能把长视频变成好读的真总结
       </div>
       <div>
-        开源协议 MIT · <a href="https://github.com/zhangdongming0607/video-to-summary" target="_blank" rel="noopener">GitHub 源码与 Issue ↗</a> ·
-        <a href="./SKILL.md" target="_blank">SKILL.md 规范原文 ↗</a> ·
-        <a href="./assets/video-to-summary-skill.zip" download>下载 Skill 压缩包 (.zip)</a>
+        免费开源 (MIT) ·
+        <a href="./assets/video-to-summary-skill.zip" download>下载 Skill 压缩包 (.zip)</a> ·
+        <a href="./assets/guide-poster.png" target="_blank">保存群友一图流长图</a> ·
+        <a href="./how-it-works.html">技术原理拆解</a> ·
+        <a href="https://github.com/zhangdongming0607/video-to-summary" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
       </div>
     </div>
   </footer>
@@ -875,20 +872,24 @@
 
   <script>
     const SKILL_RAW_URL = "https://raw.githubusercontent.com/zhangdongming0607/video-to-summary/main/SKILL.md";
-    const videoInput = document.getElementById("videoInput");
-    const preview = document.getElementById("aiCommandPreview");
+    const inputEl = document.getElementById("videoUrlInput");
+    const toggleEl = document.getElementById("noInstallToggle");
+    const previewEl = document.getElementById("throwPreview");
 
-    function buildCommand() {
-      const val = videoInput.value.trim() || "【在此处粘贴 B 站视频链接、b23.tv 分享口令、播客链接或本地视频路径】";
-      return `请先完整阅读 ${SKILL_RAW_URL} 中的规范（严格遵守其中的「必须要做什么」与「绝对不要做什么」），调用其配套脚本帮我把下面这条视频转成带精确时间戳、逐句核对过原话的深度总结，并渲染一张报刊风高清总结长图：\n${val}`;
+    function buildThrowText() {
+      const target = inputEl.value.trim() || "【在这里粘贴视频链接、手机 b23.tv 分享口令，或直接把本地视频拖进来】";
+      if (toggleEl.checked) {
+        return `请先读取 ${SKILL_RAW_URL} 里的技能说明（如果我电脑还缺配套脚本或免费小工具，请先提示并帮我自动准备好），然后严格按里面的规则帮我总结下面这条视频，保留精确时间戳、核对原话金句，并生成一张报刊风总结长图：\n${target}`;
+      }
+      return `用 video-to-summary 技能帮我把下面这条视频转成文字总结，要求保留精确时间点、核对双引号原话不瞎编，并生成一张报刊风高清总结长图：\n${target}`;
     }
 
-    function refreshPreview() {
-      preview.textContent = buildCommand();
+    function updateThrowPreview() {
+      previewEl.textContent = buildThrowText();
     }
 
-    videoInput.addEventListener("input", refreshPreview);
-    refreshPreview();
+    inputEl.addEventListener("input", updateThrowPreview);
+    updateThrowPreview();
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -912,13 +913,13 @@
       }
     }
 
-    function copyAiCommand() {
-      copyText(buildCommand());
+    function copyThrowPrompt() {
+      copyText(buildThrowText());
     }
 
-    function switchTab(ev, panelId) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    function switchTool(ev, panelId) {
+      document.querySelectorAll(".tool-tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tool-panel").forEach(p => p.classList.remove("active"));
       ev.currentTarget.classList.add("active");
       document.getElementById(panelId).classList.add("active");
     }

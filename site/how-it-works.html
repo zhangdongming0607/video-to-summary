@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>技术原理与防翻车工程拆解 · video-to-summary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf3e0;
+      --bg-alt: #f3e8cc;
+      --paper: #fffdf8;
+      --ink: #3b2a1d;
+      --sub: #786250;
+      --line: #decba8;
+      --line-strong: #5c4432;
+      --orange: #d96426;
+      --sage: #387a60;
+      --crimson: #b83b3b;
+      --purple: #6c4f8f;
+      --display: 'ZCOOL KuaiLe', 'Yuanti SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --shadow: 0 6px 0 #e4d4b4;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.7; }
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(250, 243, 224, 0.95); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0; gap: 14px; flex-wrap: wrap;
+    }
+    .back-link {
+      font-weight: 700; color: var(--ink) !important;
+      background: var(--paper); border: 1.8px solid var(--ink);
+      padding: 6px 14px; border-radius: 999px; text-decoration: none !important;
+    }
+    .back-link:hover { background: var(--orange); color: #fff !important; border-color: var(--orange); }
+
+    header { padding: 40px 0 24px; text-align: center; }
+    .pill {
+      display: inline-block; font-family: var(--display); font-size: 15px;
+      padding: 4px 14px; border-radius: 999px; color: #fff; background: var(--purple);
+    }
+    .pill.sage { background: var(--sage); }
+    .pill.crimson { background: var(--crimson); }
+    .pill.orange { background: var(--orange); }
+
+    h1 { font-family: var(--display); font-weight: normal; font-size: clamp(30px, 4.4vw, 50px); margin: 12px 0 10px; }
+    h2 { font-family: var(--display); font-weight: normal; font-size: 32px; margin: 8px 0 16px; }
+    section { padding: 30px 0; }
+
+    .pipeline {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+    }
+    @media (max-width: 920px) { .pipeline { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .pipeline { grid-template-columns: 1fr; } }
+    .pipe-card {
+      background: var(--paper); border: 2px solid var(--line-strong);
+      border-radius: 18px; padding: 18px 16px; box-shadow: 0 5px 0 #e4d4b4;
+      display: flex; flex-direction: column;
+    }
+    .pipe-card h3 { font-family: var(--display); font-weight: normal; font-size: 21px; margin: 8px 0; }
+    .pipe-card p { font-size: 14px; color: var(--sub); margin: 0 0 12px; flex: 1; }
+    .pipe-meta { font-family: var(--mono); font-size: 12px; background: var(--bg-alt); padding: 6px 8px; border-radius: 8px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--paper); border: 2px solid var(--line-strong);
+      border-radius: 20px; padding: 24px 26px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-family: var(--display); font-weight: normal; font-size: 25px; margin: 8px 0 12px; }
+
+    .code-block {
+      background: #2b2118; color: #f8efe0; font-family: var(--mono);
+      font-size: 13px; line-height: 1.65; padding: 14px 18px;
+      border-radius: 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-all;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: left; vertical-align: top; }
+    th { background: var(--bg-alt); }
+
+    footer { border-top: 2px solid var(--ink); padding: 28px 0 44px; text-align: center; color: var(--sub); font-size: 14px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="container topbar-inner">
+      <a class="back-link" href="./index.html">← 返回新手安装与使用主页</a>
+      <div style="font-size:14.5px;font-weight:600">
+        <a href="./SKILL.md" target="_blank">查看 SKILL.md 原始规则 ↗</a> ·
+        <a href="https://github.com/zhangdongming0607/video-to-summary" target="_blank" rel="noopener">GitHub 源码仓库 ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="container">
+    <span class="pill">Technical Deep Dive · 供感兴趣的朋友选看</span>
+    <h1>《番薯号外小报》与本 Skill 的底层工程原理</h1>
+    <p style="color:var(--sub);max-width:740px;margin:0 auto;font-size:16.5px">
+      本页面向好奇“为什么普通 AI 贴视频链接容易瞎编或报错”以及想了解全自动流水线细节的朋友。普通用户无需阅读本页，直接按<a href="./index.html">主页两步安装使用</a>即可。
+    </p>
+  </header>
+
+  <!-- 1. 五步流水线 -->
+  <section class="container">
+    <h2>一、全景流程图：一条视频在底层经历了哪五步？</h2>
+    <div class="pipeline">
+      <div class="pipe-card">
+        <span class="pill orange" style="align-self:flex-start;font-size:13px">STEP 01</span>
+        <h3>免登录分片取纯音轨</h3>
+        <p>访问主站获取匿名会话 Cookie 后，对 B 站 DASH 音轨发起带 <code>Origin + Referer</code> 的 <b>1MB HTTP Range</b> 分片下载（且不将主站 Cookie 发往第三方 CDN），彻底避开常规下载器必撞的 <code>HTTP 567</code>。</p>
+        <div class="pipe-meta">8分半视频仅 3.98MB (8.4s)</div>
+      </div>
+
+      <div class="pipe-card">
+        <span class="pill" style="align-self:flex-start;font-size:13px">STEP 02</span>
+        <h3>16kHz 滑窗离线转写</h3>
+        <p>FFmpeg 降采样为单声道 16kHz PCM WAV，通过 <code>uv</code> 按平台自动拉起 <code>mlx-whisper</code>（Apple 芯片）或 <code>faster-whisper</code>（Win/Linux），按 600s 窗口 + 8s 重叠去重防长录播爆显存。</p>
+        <div class="pipe-meta">产出四列 transcript.tsv</div>
+      </div>
+
+      <div class="pipe-card">
+        <span class="pill sage" style="align-self:flex-start;font-size:13px">STEP 03</span>
+        <h3>场记分段去噪</h3>
+        <p>超过 35 分钟的长录播拒绝一次性硬塞上下文，强制按 20~30 分钟分段通读，剥离纯唱歌歌词与伴奏静音段常见的 Whisper 幻觉词（如“优优独播剧场”“请点赞订阅”）。</p>
+        <div class="pipe-meta">100% 保留中后段连环梗</div>
+      </div>
+
+      <div class="pipe-card">
+        <span class="pill crimson" style="align-self:flex-start;font-size:13px">STEP 04</span>
+        <h3>撰稿 + 双引号对账</h3>
+        <p>采用“主编撰稿 + 铁面校对”接力：成稿里每个双引号金句必须回查 <code>transcript.tsv</code> 对应秒数——允许修同音错字，听不清的模糊词一律禁止硬猜入引号。</p>
+        <div class="pipe-meta">零捏造金句 + 精确秒数锚点</div>
+      </div>
+
+      <div class="pipe-card">
+        <span class="pill orange" style="align-self:flex-start;font-size:13px">STEP 05</span>
+        <h3>HTML 无头排版成图</h3>
+        <p>不让生图模型硬画汉字（易出鬼画符错字），而是把文字排进 <code>1080px</code> 报刊 HTML 模板，调用 Chrome/Edge 无头渲染 2x 截图并按像素自动裁切底部留白。</p>
+        <div class="pipe-meta">2160px 超清长图 + 视觉复检</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 实测踩平的三个真坑 -->
+  <section class="container">
+    <h2>二、实测踩平的核心底层真坑</h2>
+    <div class="grid-2">
+      <div class="card">
+        <span class="pill crimson">真坑 1 · 为什么网页 AI 直接贴 B 站链接常瞎编？</span>
+        <h3>未登录接口不返回 AI 字幕 + CDN 拦截</h3>
+        <p style="font-size:14.8px;color:var(--sub)">
+          实测匿名请求 B 站播放器接口（<code>/x/player/v2</code>），返回列表里只有 <code>danmaku.xml</code> 弹幕，<b>完全不返回 AI 生成字幕</b>。没有内置语音识别能力的网页聊天框拿不到字幕，就只能读网页标题硬编。<br><br>
+          同时，即便使用最新版 <code>yt-dlp</code> 裸拉无登录 B 站音轨，也会在海外/镜像 CDN 上连续 10 次触发 <code>HTTP Error 567</code> 失败。内置脚本改用标准库分片 Range 请求与主备 CDN 自动切换后实现 100% 稳定拉取。
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="pill sage">真坑 2 · 语音识别同音错字与防幻觉对账实例</span>
+        <h3>真实案例 quote-check.md 对账表节选</h3>
+        <table>
+          <thead>
+            <tr><th>秒数</th><th>Whisper 原始识别</th><th>校对规则处理</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>01:36</code></td><td>高层神书鬼没的不好赌</td><td>修同音字：<b>“高层神出鬼没的不好堵”</b></td></tr>
+            <tr><td><code>02:59</code></td><td>我这挖泳怎么样</td><td>修同音字：<b>“我这蛙泳怎么样”</b></td></tr>
+            <tr><td><code>05:48</code></td><td>慎保型球员…他好我也好</td><td><b>拦截模糊词</b>：<code>慎保型</code>不入引号，改引清晰的<b>“他好我也好”</b></td></tr>
+            <tr><td><code>06:00</code></td><td>拥有球伤的芒特常有</td><td>修同音字：<b>“拥有球商的芒特常有”</b></td></tr>
+            <tr><td><code>08:12</code></td><td>挑人家确实有的这个常数夸</td><td>修同音字：<b>“挑人家确实有的这个长处夸”</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 命令行与开发者高级用法 -->
+  <section class="container">
+    <h2>三、给开发者与命令行玩家的高级参数</h2>
+    <div class="card">
+      <p style="margin-top:0;font-size:15px;color:var(--sub)">如果你习惯直接在终端使用 <code>uvx</code> 或单独调用内部脚本，可以使用以下命令：</p>
+      <pre class="code-block"># 1. 一键安装 Skill 到本机 Claude Code / Cursor / Trae / Codex / Antigravity
+uvx --from git+https://github.com/zhangdongming0607/video-to-summary video-to-summary install
+
+# 2. 单独检查本机 Python / FFmpeg / uv / 浏览器环境
+uvx --from git+https://github.com/zhangdongming0607/video-to-summary video-to-summary check
+
+# 3. 手动运行转写脚本（支持 --backend auto|mlx|faster|dashscope）
+python3 scripts/prepare_transcript.py "https://www.bilibili.com/video/BV1BZCMzmExT/" -o ./out_demo
+
+# 4. 手动将 HTML 渲染为 2x 超清裁边长图
+python3 scripts/render_card.py ./out_demo/card.html ./out_demo/summary-card.png --height 10000</pre>
+      <p style="font-size:14.5px;margin-bottom:0">
+        📂 查看完整公开测试数据集（含完整 308 行 <code>transcript.tsv</code> 与 HTML 源码）：<a href="https://github.com/zhangdongming0607/video-to-summary/tree/main/examples/public-case-BV1BZCMzmExT" target="_blank" rel="noopener">examples/public-case-BV1BZCMzmExT ↗</a>
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <a href="./index.html">← 返回新手主页</a> ·
+      <a href="https://github.com/zhangdongming0607/video-to-summary" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    </div>
+  </footer>
+
+</body>
+</html>

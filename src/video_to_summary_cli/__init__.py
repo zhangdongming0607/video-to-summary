@@ -13,6 +13,8 @@ SKILL_NAME = "video-to-summary"
 TARGETS = {
     "claude": Path.home() / ".claude" / "skills" / SKILL_NAME,
     "cursor": Path.home() / ".cursor" / "skills" / SKILL_NAME,
+    "trae": Path.home() / ".trae" / "skills" / SKILL_NAME,
+    "trae-cn": Path.home() / ".trae-cn" / "skills" / SKILL_NAME,
     "codex": Path.home() / ".codex" / "skills" / SKILL_NAME,
     "agents": Path.home() / ".agents" / "skills" / SKILL_NAME,
 }

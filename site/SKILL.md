@@ -13,20 +13,24 @@ description: >-
 
 ---
 
-## 一、前置环境自检（缺什么先说清楚，别硬跑报错）
+## 一、前置环境自检（照顾零基础用户：缺什么用大白话询问并代装）
 
-执行脚本前，先用一条命令检查本机是否具备以下 3 个基础工具：
+**重要沟通原则**：使用本技能的用户大多是不懂底层代码的普通用户（在腾讯 WorkBuddy、字节 Trae、豆包桌面端、Cursor 或 Claude 中调用）。切忌向用户抛出一堆技术术语或报错堆栈！
+
+执行脚本前，先静默检查本机是否具备以下 3 个免费基础工具：
 
 ```bash
 python3 --version && ffmpeg -version | head -n 1 && uv --version
 ```
 
-- 若全部存在：直接进入工作流，**脚本会通过 `uv` 自动按需拉起隔离的语音识别环境（Apple Silicon 自动用 `mlx-whisper`，Windows / Linux / Intel Mac 自动用 `faster-whisper`），无需用户手动建虚拟环境或 `pip install`**。
-- 若缺少 `ffmpeg` 或 `uv`：明确告诉用户缺哪一项，并给出对应系统的一键安装命令（或经用户同意后代为执行）：
+- **若全部存在**：直接进入下方工作流，无需打扰用户。脚本会通过 `uv` 自动拉起隔离的免费离线语音识别模型（Apple 芯片自动用 `mlx-whisper`，Windows / Linux / Intel Mac 自动用 `faster-whisper`），无需用户手动配置 Python 环境，也无需任何付费 API Key。
+- **若缺少 `ffmpeg` 或 `uv`**：请用通俗友好的大白话告诉用户：
+  > *“第一次使用视频转文字功能，需要在电脑上安装两个免费的开源小工具（用于提取视频声音和离线语音识别，完全免费、不绑卡）。需要我现在自动帮你安装好吗？”*
+  经用户同意后，按系统自动执行安装并继续任务：
   - **macOS**：`brew install ffmpeg uv`
-  - **Windows（PowerShell）**：`winget install Gyan.FFmpeg` 与 `winget install astral-sh.uv`
-- 若需渲染报刊风长图（PNG）：本机安装有 **Google Chrome** 或 **Microsoft Edge** 即可自动调用。
-- **零克隆直跑兜底**：如果用户只是把本 `SKILL.md` 的在线链接发给你、本机尚未下载仓库脚本，请先将仓库克隆到临时目录再调用脚本：
+  - **Windows（PowerShell）**：`winget install --id Gyan.FFmpeg -e` 与 `winget install --id astral-sh.uv -e`
+- **若需渲染报刊风长图（PNG）**：自动调用本机已有的 **Google Chrome** 或 **Microsoft Edge** 浏览器，无需额外付费工具。
+- **零克隆直跑兜底**：如果用户只是把本 `SKILL.md` 的在线链接或口令发给你、本机尚未下载配套 `scripts/` 脚本，请先自动把仓库克隆到临时目录再运行脚本（无需让用户手动操作）：
   `git clone --depth 1 https://github.com/zhangdongming0607/video-to-summary.git /tmp/video-to-summary-skill`
 
 ---

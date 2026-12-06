@@ -25,6 +25,7 @@ class SkillIntegrityTests(unittest.TestCase):
             "examples/public-case-BV1BZCMzmExT/summary.md",
             "examples/public-case-BV1BZCMzmExT/summary-card.png",
             "site/index.html",
+            "site/how-it-works.html",
         ):
             self.assertTrue((ROOT / rel).exists(), f"Missing required file: {rel}")
 
