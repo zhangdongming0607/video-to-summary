@@ -2,6 +2,7 @@ import json
 import subprocess
 import sys
 import unittest
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -71,6 +72,16 @@ class SkillIntegrityTests(unittest.TestCase):
         for script in ("scripts/prepare_transcript.py", "scripts/render_card.py"):
             res = subprocess.run([sys.executable, str(ROOT / script), "--help"], capture_output=True, text=True)
             self.assertEqual(res.returncode, 0, res.stderr)
+
+    def test_skill_zip_has_root_skill_md(self):
+        zip_path = ROOT / "site/assets/video-to-summary-skill.zip"
+        self.assertTrue(zip_path.exists())
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            names = zf.namelist()
+            self.assertIn("SKILL.md", names, f"SKILL.md must be at zip root for WorkBuddy/Trae import, got: {names}")
+            self.assertIn("scripts/prepare_transcript.py", names)
+            self.assertIn("scripts/render_card.py", names)
+            self.assertGreater(len(zf.read("SKILL.md")), 500)
 
 
 if __name__ == "__main__":
